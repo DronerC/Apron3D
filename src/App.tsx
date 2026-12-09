@@ -1,4 +1,4 @@
-import React, { useCallback, useEffect, useMemo, useState } from 'react';
+import React, { useCallback, useMemo, useState } from 'react';
 import {
   Compass,
   Crosshair,
@@ -58,58 +58,6 @@ export default function App() {
   );
   const [exportAction, setExportAction] = useState<'bambu' | 'download'>('bambu');
   const [quickDownloading, setQuickDownloading] = useState(false);
-  const [cfZipAvailable, setCfZipAvailable] = useState(false);
-  const [cfZipStatus, setCfZipStatus] = useState<string | null>(null);
-
-  useEffect(() => {
-    let cancelled = false;
-    fetch('/api/cloudflare-zip', { method: 'HEAD', credentials: 'same-origin' })
-      .then((r) => {
-        const ct = r.headers.get('content-type') || '';
-        if (!cancelled && r.ok && ct.includes('application/zip')) {
-          setCfZipAvailable(true);
-        }
-      })
-      .catch(() => {
-        // Pure static Cloudflare Pages host: hide dev-only ZIP download button cleanly
-      });
-    return () => {
-      cancelled = true;
-    };
-  }, []);
-
-  const handleDownloadCloudflareZip = async () => {
-    setCfZipStatus('正在拉取并校验部署包...');
-    try {
-      const resp = await fetch('/api/cloudflare-zip', {
-        method: 'GET',
-        credentials: 'same-origin',
-        cache: 'no-store',
-      });
-      if (!resp.ok) {
-        throw new Error(`下载失败 (HTTP ${resp.status})`);
-      }
-      const buf = await resp.arrayBuffer();
-      const bytes = new Uint8Array(buf);
-      // Verify real ZIP signature (PK\x03\x04) so an auth/HTML page can never be saved as a corrupt .zip
-      if (bytes.byteLength < 100_000 || bytes[0] !== 0x50 || bytes[1] !== 0x4b) {
-        throw new Error('返回内容不是有效的 ZIP 部署包，请刷新页面后重试');
-      }
-      const blob = new Blob([buf], { type: 'application/zip' });
-      const url = URL.createObjectURL(blob);
-      const a = document.createElement('a');
-      a.href = url;
-      a.download = 'apron3d-cloudflare-pages.zip';
-      document.body.appendChild(a);
-      a.click();
-      a.remove();
-      window.setTimeout(() => URL.revokeObjectURL(url), 2500);
-      setCfZipStatus(`已下载 (${(bytes.byteLength / (1024 * 1024)).toFixed(2)} MB)`);
-      window.setTimeout(() => setCfZipStatus(null), 4000);
-    } catch (err) {
-      setCfZipStatus(err instanceof Error ? err.message : '下载部署包失败');
-    }
-  };
 
   const handleLiveReading = useCallback(
     (reading: {
@@ -1201,24 +1149,8 @@ export default function App() {
           </div>
         </section>
 
-        {/* Quiet Footer with Optional One-Click Cloudflare Pages ZIP Download (Visible in Dev/Preview) */}
-        <footer className="mt-8 pt-5 border-t border-slate-200/80 flex flex-col sm:flex-row items-start sm:items-center justify-between gap-3 text-xs text-slate-500">
-          <div>Apron3D · 纯静态 ICAO 停机位标牌与多色 3MF 生成器</div>
-          {cfZipAvailable && (
-            <div className="flex items-center gap-3">
-              {cfZipStatus && (
-                <span className="font-mono tabular-nums text-slate-600">{cfZipStatus}</span>
-              )}
-              <button
-                type="button"
-                onClick={handleDownloadCloudflareZip}
-                className="inline-flex items-center gap-1.5 font-semibold text-[#111318] hover:text-slate-700 underline underline-offset-4 whitespace-nowrap cursor-pointer"
-              >
-                <Download className="w-3.5 h-3.5 shrink-0" />
-                <span>下载 Cloudflare Pages 直接上传部署包 (.zip)</span>
-              </button>
-            </div>
-          )}
+        <footer className="mt-8 pt-5 border-t border-slate-200/80 text-xs text-slate-500">
+          <div>Apron3D · ICAO 停机位标牌与多色 3MF 生成器</div>
         </footer>
       </main>
 

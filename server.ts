@@ -63,60 +63,6 @@ async function startServer() {
     });
   });
 
-  // Serve pre-built Cloudflare Pages Direct Upload ZIP (only in dev/preview host)
-  const cfZipPath = path.resolve(__dirname, 'apron3d-cloudflare-pages.zip');
-  const distDirCheck = path.resolve(__dirname, 'dist');
-  app.head('/api/cloudflare-zip', (_req, res) => {
-    if (fs.existsSync(cfZipPath) || fs.existsSync(path.join(distDirCheck, 'index.html'))) {
-      res.setHeader('Content-Type', 'application/zip');
-      res.setHeader('Cache-Control', 'no-store');
-      res.status(200).end();
-    } else {
-      res.status(404).end();
-    }
-  });
-  app.get('/api/cloudflare-zip', async (_req, res) => {
-    try {
-      let zipBuffer: Buffer;
-      if (fs.existsSync(cfZipPath)) {
-        zipBuffer = fs.readFileSync(cfZipPath);
-      } else if (fs.existsSync(path.join(distDirCheck, 'index.html'))) {
-        const { default: JSZip } = await import('jszip');
-        const zip = new JSZip();
-        const addDir = (dirPath: string, relBase = '') => {
-          for (const entry of fs.readdirSync(dirPath, { withFileTypes: true })) {
-            const full = path.join(dirPath, entry.name);
-            const rel = relBase ? `${relBase}/${entry.name}` : entry.name;
-            if (entry.isDirectory()) addDir(full, rel);
-            else if (entry.isFile()) {
-              const isCompressed = entry.name.endsWith('.zip') || entry.name.endsWith('.gz');
-              zip.file(rel, fs.readFileSync(full), {
-                compression: isCompressed ? 'STORE' : 'DEFLATE',
-                compressionOptions: isCompressed ? undefined : { level: 9 },
-              });
-            }
-          }
-        };
-        addDir(distDirCheck);
-        zipBuffer = await zip.generateAsync({ type: 'nodebuffer' });
-        fs.writeFileSync(cfZipPath, zipBuffer);
-      } else {
-        res.status(404).json({ error: 'Build output not found. Run npm run build:cf first.' });
-        return;
-      }
-
-      res.setHeader('Content-Type', 'application/zip');
-      res.setHeader('Content-Disposition', 'attachment; filename="apron3d-cloudflare-pages.zip"');
-      res.setHeader('Content-Length', String(zipBuffer.length));
-      res.setHeader('Cache-Control', 'no-store');
-      res.send(zipBuffer);
-    } catch (err) {
-      res.status(500).json({
-        error: err instanceof Error ? err.message : 'Failed to build Cloudflare ZIP',
-      });
-    }
-  });
-
   // Global Airports Cascading Filter APIs (Continent -> Country -> Region -> Airports)
   app.get('/api/airports/continents', (_req, res) => {
     const idx = loadAirportsIndex();
