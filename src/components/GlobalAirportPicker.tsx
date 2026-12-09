@@ -403,6 +403,7 @@ export const GlobalAirportPicker: React.FC<GlobalAirportPickerProps> = ({
                       {ap.regionName
                         ? ` / ${pickLocalizedName(ap.regionName, ap.regionNameEn)}`
                         : ''}{' '}
+                      ·{' '}
                       {formatCoordinate(ap.latitude, true, coordFormat)}{' '}
                       {formatCoordinate(ap.longitude, false, coordFormat)}
                       {ap.elevationMeters !== null ? ` · ${ap.elevationMeters}m` : ''}
