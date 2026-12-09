@@ -1,0 +1,30 @@
+{
+  "schemes": {
+    "icaoYellowBlack": {
+      "label": "ICAO 标准黄底黑字",
+      "subtitle": "Annex 14 航空黄 + 哑光炭黑（2色 AMS）"
+    },
+    "amberCarbon": {
+      "label": "机坪琥珀黄 / 碳纤黑",
+      "subtitle": "高对比工程暖黄 + 哑光黑（2色 AMS）"
+    },
+    "icaoTricolor": {
+      "label": "三色航向高亮版",
+      "subtitle": "航空黄底 + 黑字 + 安全红航向标识（3色 AMS）"
+    },
+    "filament": {
+      "aviationYellow": "航空警示黄",
+      "matteCharcoal": "哑光炭黑",
+      "engineeringAmber": "工程琥珀黄",
+      "carbonMatteBlack": "碳纤哑黑",
+      "aviationSafetyRed": "航空安全红"
+    },
+    "layers": {
+      "aviationYellowInlay": "航空警示黄（主体+平嵌底）",
+      "engineeringAmberInlay": "工程琥珀黄（主体+平嵌底）",
+      "matteCharcoalInlay": "哑光炭黑（顶面平嵌）",
+      "carbonMatteBlackInlay": "碳纤哑黑（顶面平嵌）",
+      "aviationSafetyRedInlay": "航空安全红（航向平嵌）"
+    }
+  }
+}

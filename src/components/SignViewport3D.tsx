@@ -3,6 +3,7 @@ import * as THREE from 'three';
 import { OrbitControls } from 'three/addons/controls/OrbitControls.js';
 import { RoomEnvironment } from 'three/addons/environments/RoomEnvironment.js';
 import { ChevronDown, ChevronUp, Layers, RotateCcw } from 'lucide-react';
+import { useTranslation } from 'react-i18next';
 import type { SignConfig } from '../types/sign';
 import { buildSignMeshes } from '../lib/signGeometry';
 
@@ -123,6 +124,7 @@ export const SignViewport3D: React.FC<SignViewport3DProps> = ({
   showBuildPlate,
   onToggleBuildPlate,
 }) => {
+  const { t } = useTranslation();
   const mountRef = useRef<HTMLDivElement | null>(null);
   const [webglError, setWebglError] = useState<string | null>(null);
   const [dockCollapsed, setDockCollapsed] = useState(false);
@@ -166,7 +168,8 @@ export const SignViewport3D: React.FC<SignViewport3DProps> = ({
         alpha: false,
       });
     } catch {
-      setWebglError('当前浏览器暂不支持 WebGL 3D 渲染，可切换至「2D 施工蓝图」查看精准图纸。');
+      // 状态里保存 i18n 键而非已翻译文本，保证切换语言时错误提示同步更新
+      setWebglError('viewport.webglUnsupported');
       return;
     }
 
@@ -438,7 +441,7 @@ export const SignViewport3D: React.FC<SignViewport3DProps> = ({
 
     const handleContextLost = (e: Event) => {
       e.preventDefault();
-      setWebglError('WebGL 上下文已暂停，正在等待恢复或可切换至 2D 图纸。');
+      setWebglError('viewport.webglContextLost');
     };
     const handleContextRestored = () => {
       setWebglError(null);
@@ -582,7 +585,7 @@ export const SignViewport3D: React.FC<SignViewport3DProps> = ({
   if (webglError) {
     return (
       <div className="w-full h-full flex flex-col items-center justify-center bg-[#1B2028] text-slate-300 p-6 text-center">
-        <p className="text-sm font-medium max-w-sm">{webglError}</p>
+        <p className="text-sm font-medium max-w-sm">{t(webglError)}</p>
       </div>
     );
   }
@@ -601,7 +604,7 @@ export const SignViewport3D: React.FC<SignViewport3DProps> = ({
           aria-expanded={!dockCollapsed}
         >
           {dockCollapsed ? <ChevronUp className="w-3.5 h-3.5" /> : <ChevronDown className="w-3.5 h-3.5" />}
-          <span>{dockCollapsed ? '展开视图控制' : '收起控制栏'}</span>
+          <span>{dockCollapsed ? t('viewport.expandControls') : t('viewport.collapseControls')}</span>
         </button>
 
         {!dockCollapsed && (
@@ -610,9 +613,9 @@ export const SignViewport3D: React.FC<SignViewport3DProps> = ({
             <div className="flex items-center gap-1">
               {(
                 [
-                  { id: 'iso', label: '等轴测' },
-                  { id: 'top', label: '正俯视' },
-                  { id: 'side', label: '侧剖面' },
+                  { id: 'iso', label: t('viewport.presetIso') },
+                  { id: 'top', label: t('viewport.presetTop') },
+                  { id: 'side', label: t('viewport.presetSide') },
                 ] as const
               ).map((cam) => (
                 <button
@@ -636,16 +639,18 @@ export const SignViewport3D: React.FC<SignViewport3DProps> = ({
                     ? 'bg-slate-800 text-slate-100 border border-slate-600'
                     : 'text-slate-400 hover:text-white hover:bg-slate-800'
                 }`}
-                title="切换 Bambu PEI 打印热床显示"
+                title={t('viewport.buildPlateToggleTitle')}
               >
-                PEI 热床
+                {t('viewport.buildPlateLabel')}
               </button>
             </div>
 
             {/* AMS Exploded Layer Slider */}
             <div className="flex items-center gap-2.5 flex-1 min-w-[165px]">
               <Layers className="w-3.5 h-3.5 text-[#F7C600] shrink-0" />
-              <span className="text-[11px] text-slate-300 whitespace-nowrap shrink-0">颜色分层</span>
+              <span className="text-[11px] text-slate-300 whitespace-nowrap shrink-0">
+                {t('viewport.layerSplitLabel')}
+              </span>
               <input
                 type="range"
                 min={0}
@@ -654,15 +659,15 @@ export const SignViewport3D: React.FC<SignViewport3DProps> = ({
                 value={exploded}
                 onChange={(e) => onExplodedChange(parseFloat(e.target.value))}
                 className="w-full"
-                aria-label="AMS 多色分层炸裂预览"
+                aria-label={t('viewport.layerSplitAria')}
               />
               {exploded > 0 && (
                 <button
                   type="button"
                   onClick={() => onExplodedChange(0)}
                   className="p-1 text-slate-400 hover:text-white transition-colors"
-                  title="复位分层"
-                  aria-label="复位分层"
+                  title={t('viewport.resetLayerSplit')}
+                  aria-label={t('viewport.resetLayerSplit')}
                 >
                   <RotateCcw className="w-3.5 h-3.5" />
                 </button>

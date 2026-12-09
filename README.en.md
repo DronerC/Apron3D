@@ -59,8 +59,9 @@ Apron3D/
 ├── public/data/airports-db.zip # Client-side offline airport database
 ├── src/
 │   ├── App.tsx                 # Main workbench
-│   ├── components/             # 3D viewport, 2D blueprint, compass, export modal, airport picker
+│   ├── components/             # 3D viewport, 2D blueprint, compass, export modal, airport picker, language switcher
 │   ├── hooks/useSensors.ts     # GPS & gyroscope capture
+│   ├── i18n/                   # i18next setup, Geo-IP language detection, 8-language dictionaries
 │   ├── lib/                    # Geometry, font, 3MF packaging, config sharing, coordinate formatting
 │   └── types/sign.ts           # Sign configuration types
 └── vite.config.ts
@@ -72,6 +73,14 @@ Apron3D/
 - **Build:** Vite 8
 - **Backend:** Express (integrated with Vite middleware in development)
 - **Packaging & encoding:** JSZip (3MF and offline airport database), qrcode
+
+## Internationalization
+
+- Eight interface languages are supported: 简体中文, 繁體中文, English, 日本語, 한국어, Español, Français, Deutsch.
+- A dropdown in the top-right corner switches the language at any time; a manual choice is stored in `localStorage` and takes priority.
+- On first visit, a public Geo-IP service (`ipwho.is`, falling back to `ipapi.co`) resolves the visitor's country and picks the matching language; on failure or timeout it falls back to `navigator.language`.
+- Dictionaries live in `src/i18n/locales/*.json`, split into namespaces by module (`app`, `airports`, `export`, `viewport`, `blueprint`, `compass`, `schemes`, `presets`, `sensors`, `core`).
+- Country and continent names from the airport database use the Chinese fields in Chinese interfaces and fall back to the English fields for all other languages.
 
 ## Notes
 

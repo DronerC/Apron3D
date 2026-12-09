@@ -1,0 +1,13 @@
+{
+  "sensors": {
+    "gpsUnsupported": "This browser does not support the Geolocation API. Enter coordinates manually or pick an airport preset.",
+    "gpsFailed": "Unable to obtain a GPS fix.",
+    "gpsPermissionDenied": "Location permission denied. Allow location access in your mobile browser settings.",
+    "gpsPositionUnavailable": "Location service is temporarily unavailable. Move to an open outdoor area or enter coordinates manually.",
+    "gpsTimeout": "GPS fix timed out. Retry, or enter the latitude and longitude manually.",
+    "gyroUnsupported": "This device does not support gyroscope / compass sensors.",
+    "gyroPermissionDenied": "iOS motion and orientation permission denied. Allow access in Safari settings.",
+    "gyroHttpsRequired": "HTTPS is required, and you must tap the button to grant iOS gyroscope permission.",
+    "gyroNoData": "No gyroscope data detected. On desktops without a hardware compass, drag the compass below or enter a heading."
+  }
+}

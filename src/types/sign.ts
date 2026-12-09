@@ -12,7 +12,12 @@ export type HeadingReference = 'M' | 'T';
 
 export interface FilamentSlotSpec {
   slot: number;
+  /** 写入导出 .3mf 的稳定名称，不随界面语言变化 / Stable name written into exported .3mf */
   name: string;
+  /** 界面展示用 i18n 键 / i18n key for UI display */
+  nameKey: string;
+  /** 平嵌模式下该槽位分层名称的 i18n 键 / i18n key for the inlay layer name */
+  inlayLayerNameKey: string;
   bambuMaterial: string;
   hex: string;
   role: 'base' | 'legend' | 'accent';
@@ -22,6 +27,9 @@ export interface ColorScheme {
   id: ColorSchemeId;
   label: string;
   subtitle: string;
+  /** 界面展示用 i18n 键 / i18n key for UI display */
+  labelKey: string;
+  subtitleKey: string;
   base: FilamentSlotSpec;
   legend: FilamentSlotSpec;
   accent?: FilamentSlotSpec;
@@ -83,6 +91,8 @@ export interface TelemetryState {
 export interface LayerSliceInfo {
   slot: number;
   name: string;
+  /** 界面展示用 i18n 键 / i18n key for UI display */
+  nameKey: string;
   hex: string;
   zStartMm: number;
   zEndMm: number;
@@ -94,6 +104,8 @@ export interface LayerSliceInfo {
 export interface AirportStandPreset {
   id: string;
   airportName: string;
+  /** 界面展示用 i18n 键 / i18n key for UI display */
+  airportNameKey: string;
   icaoCode: string;
   standId: string;
   subLabel: string;

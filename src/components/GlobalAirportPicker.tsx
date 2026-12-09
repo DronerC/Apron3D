@@ -1,4 +1,5 @@
 import React, { useEffect, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import { Check, Compass, Globe, Search, X } from 'lucide-react';
 import { formatCoordinate } from '../lib/geoFormat';
 import {
@@ -18,10 +19,10 @@ interface GlobalAirportPickerProps {
 }
 
 const SIZE_LABELS: Record<'L' | 'M' | 'S' | 'W', string> = {
-  L: '大型国际',
-  M: '中型机场',
-  S: '小型通航',
-  W: '水上机场',
+  L: 'airports.size.large',
+  M: 'airports.size.medium',
+  S: 'airports.size.small',
+  W: 'airports.size.seaplane',
 };
 
 const PAGE_SIZE = 40;
@@ -32,6 +33,7 @@ export const GlobalAirportPicker: React.FC<GlobalAirportPickerProps> = ({
   gpsCoords,
   onSelectAirport,
 }) => {
+  const { t, i18n } = useTranslation();
   const [db, setDb] = useState<ClientAirportsIndex | null>(null);
   const [dbLoading, setDbLoading] = useState<boolean>(true);
   const [error, setError] = useState<string | null>(null);
@@ -43,6 +45,13 @@ export const GlobalAirportPicker: React.FC<GlobalAirportPickerProps> = ({
   const [searchInput, setSearchInput] = useState<string>('');
   const [debouncedQuery, setDebouncedQuery] = useState<string>('');
   const [visibleLimit, setVisibleLimit] = useState<number>(PAGE_SIZE);
+
+  // 中文界面用中文字段，其余语言一律用英文字段 / Chinese fields for zh UI, English fields otherwise
+  const isZhLanguage = (i18n.resolvedLanguage || i18n.language || '')
+    .toLowerCase()
+    .startsWith('zh');
+  const pickLocalizedName = (zh: string, en: string) => (isZhLanguage ? zh : en);
+  const pickAlternateName = (zh: string, en: string) => (isZhLanguage ? en : zh);
 
   // Debounce search text
   useEffect(() => {
@@ -63,7 +72,7 @@ export const GlobalAirportPicker: React.FC<GlobalAirportPickerProps> = ({
       })
       .catch((err) => {
         if (!cancelled) {
-          setError(err instanceof Error ? err.message : '无法加载全球机场静态数据包，请刷新重试。');
+          setError(err instanceof Error ? err.message : t('airports.loadFailed'));
         }
       })
       .finally(() => {
@@ -135,12 +144,15 @@ export const GlobalAirportPicker: React.FC<GlobalAirportPickerProps> = ({
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-600">
         <div className="flex items-center gap-1.5 font-semibold text-[#111318]">
           <Globe className="w-3.5 h-3.5 text-slate-600" />
-          <span>全球民航与通航机场库</span>
+          <span>{t('airports.dbTitle')}</span>
         </div>
         <div className="font-mono tabular-nums text-slate-500">
           {db
-            ? `${db.totalAirports.toLocaleString()} 座机场 · ${db.totalCountries} 国家/地区`
-            : '正在解压离线索引...'}
+            ? t('airports.dbStats', {
+                airports: db.totalAirports.toLocaleString(),
+                countries: db.totalCountries,
+              })
+            : t('airports.unpackingIndex')}
         </div>
       </div>
 
@@ -149,7 +161,7 @@ export const GlobalAirportPicker: React.FC<GlobalAirportPickerProps> = ({
         <div className="p-3 rounded-xl bg-slate-50 border border-slate-200 space-y-2">
           <div className="flex items-center gap-1.5 text-xs font-semibold text-[#111318]">
             <Compass className="w-3.5 h-3.5 text-slate-700" />
-            <span>距当前 GPS 最近的机场</span>
+            <span>{t('airports.nearestTitle')}</span>
           </div>
           <div className="divide-y divide-slate-200/80">
             {nearest.map((ap) => (
@@ -165,11 +177,13 @@ export const GlobalAirportPicker: React.FC<GlobalAirportPickerProps> = ({
                     {ap.iata ? ` / ${ap.iata}` : ''} · {ap.name}
                   </div>
                   <div className="text-[11px] text-slate-500 font-mono tabular-nums">
-                    {ap.countryNameZh} · {SIZE_LABELS[ap.type]} · 距离 {ap.distanceKm} km
+                    {pickLocalizedName(ap.countryNameZh, ap.countryNameEn)} ·{' '}
+                    {t(SIZE_LABELS[ap.type])} ·{' '}
+                    {t('airports.distanceKm', { distance: ap.distanceKm })}
                   </div>
                 </div>
                 <span className="text-xs font-semibold text-[#111318] underline underline-offset-4 shrink-0">
-                  选用
+                  {t('airports.select')}
                 </span>
               </button>
             ))}
@@ -184,7 +198,7 @@ export const GlobalAirportPicker: React.FC<GlobalAirportPickerProps> = ({
           type="text"
           value={searchInput}
           onChange={(e) => setSearchInput(e.target.value)}
-          placeholder="搜索 ICAO / IATA / 机场名 / 城市（如 ZSPD、LAX、Tokyo、北京）"
+          placeholder={t('airports.searchPlaceholder')}
           className="w-full min-h-[44px] pl-9 pr-9 py-2 rounded-xl border border-slate-300 text-sm text-[#111318] placeholder:text-slate-400 focus:outline-none focus:ring-2 focus:ring-[#111318]"
         />
         {searchInput && (
@@ -195,7 +209,7 @@ export const GlobalAirportPicker: React.FC<GlobalAirportPickerProps> = ({
               setDebouncedQuery('');
             }}
             className="absolute right-2 top-1/2 -translate-y-1/2 p-1.5 text-slate-400 hover:text-slate-700"
-            aria-label="清除搜索"
+            aria-label={t('airports.clearSearchAria')}
           >
             <X className="w-4 h-4" />
           </button>
@@ -207,14 +221,14 @@ export const GlobalAirportPicker: React.FC<GlobalAirportPickerProps> = ({
         {/* Level 1: Continent Buttons */}
         <div>
           <div className="flex items-center justify-between text-xs text-slate-600 mb-1.5">
-            <span className="font-semibold text-slate-700">1. 大洲筛选</span>
+            <span className="font-semibold text-slate-700">{t('airports.continentFilter')}</span>
             {(continent || country || region || debouncedQuery) && (
               <button
                 type="button"
                 onClick={handleClearFilters}
                 className="text-xs text-slate-500 hover:text-[#111318] underline underline-offset-2"
               >
-                重置全部筛选
+                {t('airports.resetFilters')}
               </button>
             )}
           </div>
@@ -228,7 +242,7 @@ export const GlobalAirportPicker: React.FC<GlobalAirportPickerProps> = ({
                   : 'bg-white text-slate-700 border-slate-200 hover:border-slate-400'
               }`}
             >
-              全部大洲
+              {t('airports.allContinents')}
             </button>
             {continents.map((c) => (
               <button
@@ -241,7 +255,7 @@ export const GlobalAirportPicker: React.FC<GlobalAirportPickerProps> = ({
                     : 'bg-white text-slate-700 border-slate-200 hover:border-slate-400'
                 }`}
               >
-                {c.nameZh}
+                {pickLocalizedName(c.nameZh, c.nameEn)}
               </button>
             ))}
           </div>
@@ -254,7 +268,7 @@ export const GlobalAirportPicker: React.FC<GlobalAirportPickerProps> = ({
               htmlFor="airport-country-select"
               className="block text-xs font-semibold text-slate-700 mb-1"
             >
-              2. 国家 / 地区 ({countries.length})
+              {t('airports.countryFilter')} ({countries.length})
             </label>
             <select
               id="airport-country-select"
@@ -262,10 +276,12 @@ export const GlobalAirportPicker: React.FC<GlobalAirportPickerProps> = ({
               onChange={(e) => handleCountryChange(e.target.value)}
               className="w-full min-h-[42px] px-3 py-2 rounded-lg border border-slate-300 bg-white text-xs sm:text-sm text-[#111318] focus:outline-none focus:ring-2 focus:ring-[#111318]"
             >
-              <option value="">全部国家 ({countries.length} 个)</option>
+              <option value="">{t('airports.allCountriesOption', { total: countries.length })}</option>
               {countries.map((co) => (
                 <option key={co.code} value={co.code}>
-                  {co.nameZh} {co.nameEn !== co.nameZh ? `(${co.nameEn})` : ''} · {co.count}
+                  {pickLocalizedName(co.nameZh, co.nameEn)}{' '}
+                  {co.nameEn !== co.nameZh ? `(${pickAlternateName(co.nameZh, co.nameEn)})` : ''} ·{' '}
+                  {co.count}
                 </option>
               ))}
             </select>
@@ -276,7 +292,7 @@ export const GlobalAirportPicker: React.FC<GlobalAirportPickerProps> = ({
               htmlFor="airport-region-select"
               className="block text-xs font-semibold text-slate-700 mb-1"
             >
-              3. 省 / 州 / 行政区 {country ? `(${regions.length})` : ''}
+              {t('airports.regionFilter')} {country ? `(${regions.length})` : ''}
             </label>
             <select
               id="airport-region-select"
@@ -287,16 +303,19 @@ export const GlobalAirportPicker: React.FC<GlobalAirportPickerProps> = ({
             >
               <option value="">
                 {!country
-                  ? '请先选择国家'
+                  ? t('airports.selectCountryFirst')
                   : regions.length === 0
-                  ? '无下级分区'
-                  : `全部地区 (${regions.length} 个)`}
+                  ? t('airports.noSubRegions')
+                  : t('airports.allRegionsOption', { total: regions.length })}
               </option>
               {regions.map((rg) => (
                 <option key={rg.code} value={rg.code}>
-                  {rg.nameZh}
+                  {pickLocalizedName(rg.nameZh, rg.nameEn)}
                   {rg.nameEn !== rg.nameZh
-                    ? ` (${rg.nameEn.replace(/\s+Province|\s+Municipality/gi, '')})`
+                    ? ` (${pickAlternateName(rg.nameZh, rg.nameEn).replace(
+                        /\s+Province|\s+Municipality/gi,
+                        ''
+                      )})`
                     : ''}{' '}
                   · {rg.count}
                 </option>
@@ -310,9 +329,9 @@ export const GlobalAirportPicker: React.FC<GlobalAirportPickerProps> = ({
           <div className="inline-flex items-center p-1 rounded-lg bg-slate-100">
             {(
               [
-                { id: 'major', label: '中大型民航' },
-                { id: 'L', label: '仅大型国际' },
-                { id: 'all', label: '全部含通航' },
+                { id: 'major', label: 'airports.filter.major' },
+                { id: 'L', label: 'airports.filter.largeOnly' },
+                { id: 'all', label: 'airports.filter.all' },
               ] as const
             ).map((opt) => (
               <button
@@ -325,12 +344,12 @@ export const GlobalAirportPicker: React.FC<GlobalAirportPickerProps> = ({
                     : 'text-slate-600 hover:text-[#111318]'
                 }`}
               >
-                {opt.label}
+                {t(opt.label)}
               </button>
             ))}
           </div>
           <span className="text-xs font-mono tabular-nums text-slate-500">
-            匹配 {queryResult.total.toLocaleString()} 座
+            {t('airports.matchCount', { total: queryResult.total.toLocaleString() })}
           </span>
         </div>
       </div>
@@ -339,13 +358,13 @@ export const GlobalAirportPicker: React.FC<GlobalAirportPickerProps> = ({
       <div className="border border-slate-200 rounded-xl overflow-hidden bg-white">
         {dbLoading ? (
           <div className="py-10 text-center text-xs text-slate-500">
-            正在浏览器本地载入全球 49,349 座机场离线索引...
+            {t('airports.loadingIndex')}
           </div>
         ) : error ? (
           <div className="py-8 px-4 text-center text-xs text-amber-800">{error}</div>
         ) : queryResult.items.length === 0 ? (
           <div className="py-10 px-4 text-center text-xs text-slate-500">
-            当前筛选条件下未找到机场，可切换为「全部含通航」或清空关键词重试。
+            {t('airports.noResults')}
           </div>
         ) : (
           <div className="max-h-[340px] overflow-y-auto divide-y divide-slate-100">
@@ -379,8 +398,11 @@ export const GlobalAirportPicker: React.FC<GlobalAirportPickerProps> = ({
                         isSelected ? 'text-slate-300' : 'text-slate-500'
                       }`}
                     >
-                      {SIZE_LABELS[ap.type]} · {ap.countryNameZh}
-                      {ap.regionName ? ` / ${ap.regionName}` : ''} ·{' '}
+                      {t(SIZE_LABELS[ap.type])} ·{' '}
+                      {pickLocalizedName(ap.countryNameZh, ap.countryNameEn)}
+                      {ap.regionName
+                        ? ` / ${pickLocalizedName(ap.regionName, ap.regionNameEn)}`
+                        : ''}{' '}
                       {formatCoordinate(ap.latitude, true, coordFormat)}{' '}
                       {formatCoordinate(ap.longitude, false, coordFormat)}
                       {ap.elevationMeters !== null ? ` · ${ap.elevationMeters}m` : ''}
@@ -398,7 +420,9 @@ export const GlobalAirportPicker: React.FC<GlobalAirportPickerProps> = ({
                   onClick={() => setVisibleLimit((prev) => prev + PAGE_SIZE)}
                   className="min-h-[38px] px-4 py-1.5 rounded-lg border border-slate-300 bg-white hover:bg-slate-100 text-xs font-semibold text-slate-800"
                 >
-                  加载更多（剩余 {(queryResult.total - queryResult.items.length).toLocaleString()} 座）
+                  {t('airports.loadMore', {
+                    remaining: (queryResult.total - queryResult.items.length).toLocaleString(),
+                  })}
                 </button>
               </div>
             )}

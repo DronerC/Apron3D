@@ -1,0 +1,149 @@
+{
+  "app": {
+    "nav": {
+      "sensors": "实时传感",
+      "airports": "全球机场",
+      "spec": "标牌规范",
+      "print": "分层打印",
+      "export3mf": "导出 3MF"
+    },
+    "hero": {
+      "title": "ICAO 机场停机位标牌 3D 工坊",
+      "subtitle": "读取手机 GPS 坐标与陀螺仪航向，实时生成黄底黑字停机位标牌与 Bambu Studio 多色分层 3MF"
+    },
+    "viewMode": {
+      "solid": "3D 实体预览",
+      "exploded": "AMS 分层拆解",
+      "blueprint": "2D 施工蓝图"
+    },
+    "tabs": {
+      "sensors": "传感器",
+      "print": "尺寸分层"
+    },
+    "mobileNav": {
+      "ariaLabel": "移动端主导航",
+      "airports": "机场库",
+      "spec": "规范",
+      "layers": "分层",
+      "export": "导出"
+    },
+    "printMode": {
+      "reliefSummary": "浮雕分层 (通用)",
+      "inlaySummary": "平嵌双色 (PEI 朝下)",
+      "relief": {
+        "title": "浮雕分层（通用）",
+        "desc": "文字凸起于黄底，AMS 自动换色或单头暂停换料均可打印"
+      },
+      "inlay": {
+        "title": "平嵌双色（AMS 专用）",
+        "desc": "文字平嵌于顶层，正面朝下贴 PEI 板可获平整磨砂表面"
+      }
+    },
+    "telemetry": {
+      "overallSize": "成品外形尺寸",
+      "amsSlots": "AMS 多色槽位",
+      "colorCount": "{{count}} 色配置",
+      "totalLayers": "总切片层数 ({{layerHeight}}mm)",
+      "layerCount": "{{count}} 层",
+      "pauseAtLayer": " · L{{layer}} 换色",
+      "sameLayerInlay": " · 同层平嵌",
+      "estimatedFilament": "预计 PLA 耗材"
+    },
+    "export": {
+      "bambuImport": "一键导入 Bambu Studio 多色打印",
+      "packaging": "正在打包 3MF...",
+      "download3mf": "直接下载分层 .3MF 文件"
+    },
+    "sensors": {
+      "start": "开启 GPS 与陀螺仪",
+      "stop": "停止实时传感",
+      "lock": "锁定当前读数",
+      "locked": "已锁定读数",
+      "gpsLabel": "GPS：",
+      "gpsActive": "已定位 (±{{accuracy}}m)",
+      "gpsRequesting": "正在搜星...",
+      "gpsDenied": "权限未开启",
+      "gpsIdle": "待启动 / 手动",
+      "gyroLabel": "陀螺仪：",
+      "gyroAbsolute": "绝对磁航向",
+      "gyroRelative": "相对航向",
+      "gyroRequesting": "等待授权",
+      "gyroManual": "手动罗盘"
+    },
+    "fields": {
+      "latitude": "纬度 Latitude (°)",
+      "longitude": "经度 Longitude (°)",
+      "heading": "机头朝向 Heading (0–359°)",
+      "elevation": "标高 Elevation (m)",
+      "elevationPlaceholder": "选填"
+    },
+    "presets": {
+      "title": "常用机场停机位模板",
+      "browseAll": "浏览全球 49,000+ 机场 →"
+    },
+    "spec": {
+      "standId": "停机位编号 (Stand ID)",
+      "standIdPlaceholder": "如 204 / A12",
+      "icao": "机场四字码 (ICAO)",
+      "icaoPlaceholder": "如 ZSPD / ZBAA",
+      "subLabel": "机位备注 / 翼展等级 (英文与数字，用于 3D 雕刻)",
+      "subLabelPlaceholder": "如 CODE E / MAX B77W / GATE 24",
+      "layoutTitle": "ICAO 标牌版式规范",
+      "coordFormat": "经纬度格式",
+      "headingRef": "航向基准",
+      "declination": "本地磁偏角修正",
+      "colorScheme": "ICAO 配色与 AMS 耗材方案"
+    },
+    "layout": {
+      "standardSplit": "标准双栏牌",
+      "apronSquare": "机坪坐标方牌",
+      "compactPlate": "精简铭牌"
+    },
+    "coordFormat": {
+      "ddm": "度分",
+      "dms": "度分秒",
+      "dd": "十进制"
+    },
+    "headingRef": {
+      "magnetic": "磁航向 (°M)",
+      "true": "真航向 (°T)"
+    },
+    "glyph": {
+      "borderFrame": "黑色边框",
+      "aircraftGlyph": "机头轮廓",
+      "headingArrow": "方向箭头"
+    },
+    "print": {
+      "structureTitle": "多色打印工艺结构",
+      "dimensionsTitle": "物理尺寸与层厚参数 (mm)",
+      "width": "标牌宽度 (X)",
+      "height": "标牌高度 (Y)",
+      "baseThickness": "底板厚度",
+      "inlayDepth": "平嵌深度",
+      "legendHeight": "字体凸起高度",
+      "cornerRadius": "外框圆角",
+      "layerHeight": "切片层高",
+      "mountingTitle": "安装孔位设计",
+      "layerListTitle": "3MF 内置颜色分层清单",
+      "slotLabel": "槽位 {{slot}} · {{name}}"
+    },
+    "mounting": {
+      "none": "无孔平面",
+      "corners4": "四角 M3 孔",
+      "sides2": "两侧挂孔",
+      "keychain": "单侧挂绳孔"
+    },
+    "guide": {
+      "step1Title": "01. 手机现场采集定位与航向",
+      "step1Body": "用手机浏览器打开本站，点击「开启 GPS 与陀螺仪」并平持手机对准停机位机头停泊方向。待定位精度稳定后点击「锁定当前读数」，即可把实时经纬度与磁航向固化到标牌。",
+      "step2Title": "02. ICAO 黄底黑字实体建模",
+      "step2Body": "参照国际民航组织 Annex 14 机位标识规范，采用无自交航空几何字库实时生成水密 3D 网格，支持「浮雕分层」与「AMS 正面朝下平嵌」两种多色结构。",
+      "step3Title": "03. 一键导入 Bambu Studio 打印",
+      "step3BodyBefore": "导出的 .3MF 文件内置分色部件、",
+      "step3BodyAfter": " 与 AMS 颜色预设。电脑端可直接协议唤起切片，手机端支持扫码将 3MF 传至电脑立即打印。"
+    },
+    "footer": {
+      "tagline": "Apron3D · ICAO 停机位标牌与多色 3MF 生成器"
+    }
+  }
+}

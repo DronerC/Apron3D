@@ -1,4 +1,5 @@
 import React, { useCallback, useMemo, useState } from 'react';
+import { useTranslation } from 'react-i18next';
 import {
   Compass,
   Crosshair,
@@ -38,12 +39,14 @@ import { Blueprint2D } from './components/Blueprint2D';
 import { CompassInstrument } from './components/CompassInstrument';
 import { ExportModal } from './components/ExportModal';
 import { GlobalAirportPicker, type GlobalAirportItem } from './components/GlobalAirportPicker';
+import { LanguageSwitcher } from './components/LanguageSwitcher';
 import { parseConfigFromUrl } from './lib/shareConfig';
 
 type RightTab = 'sensors' | 'airports' | 'spec' | 'print';
 type ViewportMode = '3d' | 'exploded' | '2d';
 
 export default function App() {
+  const { t } = useTranslation();
   const initialShared = useMemo(() => parseConfigFromUrl(), []);
   const [config, setConfig] = useState<SignConfig>(
     () => initialShared?.config ?? DEFAULT_SIGN_CONFIG
@@ -206,38 +209,39 @@ export default function App() {
               onClick={() => scrollToSection('sensors', 'workbench')}
               className="hover:text-[#111318] transition-colors whitespace-nowrap shrink-0"
             >
-              实时传感
+              {t('app.nav.sensors')}
             </button>
             <button
               type="button"
               onClick={() => scrollToSection('airports', 'workbench')}
               className="hover:text-[#111318] transition-colors whitespace-nowrap shrink-0"
             >
-              全球机场
+              {t('app.nav.airports')}
             </button>
             <button
               type="button"
               onClick={() => scrollToSection('spec', 'workbench')}
               className="hover:text-[#111318] transition-colors whitespace-nowrap shrink-0"
             >
-              标牌规范
+              {t('app.nav.spec')}
             </button>
             <button
               type="button"
               onClick={() => scrollToSection('print', 'workbench')}
               className="hover:text-[#111318] transition-colors whitespace-nowrap shrink-0"
             >
-              分层打印
+              {t('app.nav.print')}
             </button>
           </nav>
 
-          <div className="flex items-center shrink-0">
+          <div className="flex items-center gap-2 shrink-0">
+            <LanguageSwitcher />
             <button
               type="button"
               onClick={() => openBambuExport('bambu')}
               className="px-4 py-2 text-xs sm:text-sm font-semibold text-[#111318] bg-[#F7C600] hover:bg-[#e5b800] rounded-lg transition-colors whitespace-nowrap shrink-0"
             >
-              导出 3MF
+              {t('app.nav.export3mf')}
             </button>
           </div>
         </div>
@@ -249,10 +253,10 @@ export default function App() {
         <div className="flex flex-col sm:flex-row sm:items-end justify-between gap-3 mb-5">
           <div>
             <h1 className="font-display text-2xl sm:text-3xl font-bold tracking-tight text-[#111318] text-balance">
-              ICAO 机场停机位标牌 3D 工坊
+              {t('app.hero.title')}
             </h1>
             <p className="text-xs sm:text-sm text-slate-600 mt-1">
-              读取手机 GPS 坐标与陀螺仪航向，实时生成黄底黑字停机位标牌与 Bambu Studio 多色分层 3MF
+              {t('app.hero.subtitle')}
             </p>
           </div>
           <div className="flex flex-wrap items-center gap-x-2.5 gap-y-1 text-xs font-mono tabular-nums text-slate-600">
@@ -276,9 +280,9 @@ export default function App() {
               <div className="inline-flex items-center p-1 rounded-xl bg-slate-200/80">
                 {(
                   [
-                    { id: '3d', label: '3D 实体预览' },
-                    { id: 'exploded', label: 'AMS 分层拆解' },
-                    { id: '2d', label: '2D 施工蓝图' },
+                    { id: '3d', labelKey: 'app.viewMode.solid' },
+                    { id: 'exploded', labelKey: 'app.viewMode.exploded' },
+                    { id: '2d', labelKey: 'app.viewMode.blueprint' },
                   ] as const
                 ).map((mode) => (
                   <button
@@ -291,13 +295,16 @@ export default function App() {
                         : 'text-slate-600 hover:text-[#111318]'
                     }`}
                   >
-                    {mode.label}
+                    {t(mode.labelKey)}
                   </button>
                 ))}
               </div>
 
               <div className="text-xs font-mono tabular-nums text-slate-500">
-                {config.printMode === 'inlay' ? '平嵌双色 (PEI 朝下)' : '浮雕分层 (通用)'} · {config.widthMm}×{config.heightMm}mm
+                {config.printMode === 'inlay'
+                  ? t('app.printMode.inlaySummary')
+                  : t('app.printMode.reliefSummary')}{' '}
+                · {config.widthMm}×{config.heightMm}mm
               </div>
             </div>
 
@@ -319,13 +326,13 @@ export default function App() {
             {/* Quantitative 4-Column Print & Layer Telemetry Strip (Clean hairline surface, zero pills) */}
             <div className="grid grid-cols-2 sm:grid-cols-4 bg-white border border-slate-200 rounded-2xl divide-y sm:divide-y-0 sm:divide-x divide-slate-200 overflow-hidden">
               <div className="p-3.5">
-                <div className="text-[11px] text-slate-500">成品外形尺寸</div>
+                <div className="text-[11px] text-slate-500">{t('app.telemetry.overallSize')}</div>
                 <div className="mt-1 font-mono tabular-nums text-sm font-bold text-[#111318]">
                   {config.widthMm}×{config.heightMm}×{breakdown.totalHeightMm} mm
                 </div>
               </div>
               <div className="p-3.5">
-                <div className="text-[11px] text-slate-500">AMS 多色槽位</div>
+                <div className="text-[11px] text-slate-500">{t('app.telemetry.amsSlots')}</div>
                 <div className="mt-1 flex items-center gap-1.5 text-sm font-bold text-[#111318]">
                   <span
                     className="w-3.5 h-3.5 rounded-xs border border-black/15 shrink-0"
@@ -341,20 +348,26 @@ export default function App() {
                       style={{ backgroundColor: scheme.accent.hex }}
                     />
                   )}
-                  <span className="font-mono tabular-nums">{breakdown.layers.length} 色配置</span>
+                  <span className="font-mono tabular-nums">
+                    {t('app.telemetry.colorCount', { count: breakdown.layers.length })}
+                  </span>
                 </div>
               </div>
               <div className="p-3.5">
-                <div className="text-[11px] text-slate-500">总切片层数 ({config.layerHeightMm}mm)</div>
+                <div className="text-[11px] text-slate-500">
+                  {t('app.telemetry.totalLayers', { layerHeight: config.layerHeightMm })}
+                </div>
                 <div className="mt-1 font-mono tabular-nums text-sm font-bold text-[#111318]">
-                  {breakdown.totalLayers} 层
+                  {t('app.telemetry.layerCount', { count: breakdown.totalLayers })}
                   {breakdown.pauseLayerForSingleExtruder
-                    ? ` · L${breakdown.pauseLayerForSingleExtruder} 换色`
-                    : ' · 同层平嵌'}
+                    ? t('app.telemetry.pauseAtLayer', {
+                        layer: breakdown.pauseLayerForSingleExtruder,
+                      })
+                    : t('app.telemetry.sameLayerInlay')}
                 </div>
               </div>
               <div className="p-3.5">
-                <div className="text-[11px] text-slate-500">预计 PLA 耗材</div>
+                <div className="text-[11px] text-slate-500">{t('app.telemetry.estimatedFilament')}</div>
                 <div className="mt-1 font-mono tabular-nums text-sm font-bold text-[#111318]">
                   ~{breakdown.totalGrams} g
                 </div>
@@ -369,7 +382,7 @@ export default function App() {
                 className="min-h-[52px] px-5 py-3 rounded-xl bg-[#F7C600] hover:bg-[#e5b800] active:scale-[0.99] text-[#111318] font-bold text-sm flex items-center justify-center gap-2 transition-all whitespace-nowrap"
               >
                 <Printer className="w-4 h-4 shrink-0" />
-                <span>一键导入 Bambu Studio 多色打印</span>
+                <span>{t('app.export.bambuImport')}</span>
               </button>
 
               <button
@@ -379,7 +392,7 @@ export default function App() {
                 className="min-h-[52px] px-5 py-3 rounded-xl bg-[#111318] hover:bg-slate-800 active:scale-[0.99] text-white font-semibold text-sm flex items-center justify-center gap-2 transition-all whitespace-nowrap disabled:opacity-60"
               >
                 <Download className="w-4 h-4 shrink-0" />
-                <span>{quickDownloading ? '正在打包 3MF...' : '直接下载分层 .3MF 文件'}</span>
+                <span>{quickDownloading ? t('app.export.packaging') : t('app.export.download3mf')}</span>
               </button>
             </div>
           </section>
@@ -390,10 +403,10 @@ export default function App() {
             <div className="grid grid-cols-4 border-b border-slate-200 bg-slate-50/80">
               {(
                 [
-                  { id: 'sensors', label: '传感器', icon: Compass },
-                  { id: 'airports', label: '全球机场', icon: Globe },
-                  { id: 'spec', label: '标牌规范', icon: SlidersHorizontal },
-                  { id: 'print', label: '尺寸分层', icon: Layers },
+                  { id: 'sensors', labelKey: 'app.tabs.sensors', icon: Compass },
+                  { id: 'airports', labelKey: 'app.nav.airports', icon: Globe },
+                  { id: 'spec', labelKey: 'app.nav.spec', icon: SlidersHorizontal },
+                  { id: 'print', labelKey: 'app.tabs.print', icon: Layers },
                 ] as const
               ).map((tab) => {
                 const Icon = tab.icon;
@@ -410,7 +423,7 @@ export default function App() {
                     }`}
                   >
                     <Icon className="w-3.5 h-3.5 shrink-0" />
-                    <span>{tab.label}</span>
+                    <span>{t(tab.labelKey)}</span>
                   </button>
                 );
               })}
@@ -433,7 +446,7 @@ export default function App() {
                     >
                       <Navigation className="w-4 h-4 shrink-0" />
                       <span>
-                        {isSensorStreaming ? '停止实时传感' : '开启 GPS 与陀螺仪'}
+                        {isSensorStreaming ? t('app.sensors.stop') : t('app.sensors.start')}
                       </span>
                     </button>
 
@@ -449,12 +462,12 @@ export default function App() {
                       {telemetry.locked ? (
                         <>
                           <Lock className="w-4 h-4 shrink-0" />
-                          <span>已锁定读数</span>
+                          <span>{t('app.sensors.locked')}</span>
                         </>
                       ) : (
                         <>
                           <Unlock className="w-4 h-4 shrink-0" />
-                          <span>锁定当前读数</span>
+                          <span>{t('app.sensors.lock')}</span>
                         </>
                       )}
                     </button>
@@ -465,25 +478,27 @@ export default function App() {
                     <div className="flex items-center gap-1.5">
                       <Crosshair className="w-3.5 h-3.5 text-slate-500" />
                       <span>
-                        GPS：
+                        {t('app.sensors.gpsLabel')}
                         {telemetry.gpsStatus === 'active'
-                          ? `已定位 (±${Math.round(telemetry.accuracy ?? 0)}m)`
+                          ? t('app.sensors.gpsActive', {
+                              accuracy: Math.round(telemetry.accuracy ?? 0),
+                            })
                           : telemetry.gpsStatus === 'requesting'
-                          ? '正在搜星...'
+                          ? t('app.sensors.gpsRequesting')
                           : telemetry.gpsStatus === 'denied'
-                          ? '权限未开启'
-                          : '待启动 / 手动'}
+                          ? t('app.sensors.gpsDenied')
+                          : t('app.sensors.gpsIdle')}
                       </span>
                     </div>
                     <div className="font-mono tabular-nums">
-                      陀螺仪：
+                      {t('app.sensors.gyroLabel')}
                       {telemetry.gyroStatus === 'active'
                         ? telemetry.isAbsoluteHeading
-                          ? '绝对磁航向'
-                          : '相对航向'
+                          ? t('app.sensors.gyroAbsolute')
+                          : t('app.sensors.gyroRelative')
                         : telemetry.gyroStatus === 'requesting'
-                        ? '等待授权'
-                        : '手动罗盘'}
+                        ? t('app.sensors.gyroRequesting')
+                        : t('app.sensors.gyroManual')}
                     </div>
                   </div>
 
@@ -512,7 +527,7 @@ export default function App() {
                   <div className="grid grid-cols-2 gap-3 pt-1">
                     <div>
                       <label className="block text-xs font-medium text-slate-600 mb-1">
-                        纬度 Latitude (°)
+                        {t('app.fields.latitude')}
                       </label>
                       <input
                         type="number"
@@ -532,7 +547,7 @@ export default function App() {
                     </div>
                     <div>
                       <label className="block text-xs font-medium text-slate-600 mb-1">
-                        经度 Longitude (°)
+                        {t('app.fields.longitude')}
                       </label>
                       <input
                         type="number"
@@ -552,7 +567,7 @@ export default function App() {
                     </div>
                     <div>
                       <label className="block text-xs font-medium text-slate-600 mb-1">
-                        机头朝向 Heading (0–359°)
+                        {t('app.fields.heading')}
                       </label>
                       <input
                         type="number"
@@ -571,12 +586,12 @@ export default function App() {
                     </div>
                     <div>
                       <label className="block text-xs font-medium text-slate-600 mb-1">
-                        标高 Elevation (m)
+                        {t('app.fields.elevation')}
                       </label>
                       <input
                         type="number"
                         value={config.elevationMeters ?? ''}
-                        placeholder="选填"
+                        placeholder={t('app.fields.elevationPlaceholder')}
                         onChange={(e) => {
                           const v = e.target.value === '' ? null : parseFloat(e.target.value);
                           updateConfig('elevationMeters', v !== null && !Number.isNaN(v) ? v : null);
@@ -589,13 +604,13 @@ export default function App() {
                   {/* Real-World Airport Stand Quick Templates + Full Global Directory Trigger */}
                   <div className="pt-2 border-t border-slate-100">
                     <div className="flex items-center justify-between gap-2 mb-2">
-                      <span className="text-xs font-semibold text-slate-700">常用机场停机位模板</span>
+                      <span className="text-xs font-semibold text-slate-700">{t('app.presets.title')}</span>
                       <button
                         type="button"
                         onClick={() => setActiveTab('airports')}
                         className="text-xs font-semibold text-[#111318] underline underline-offset-4 hover:text-slate-700 whitespace-nowrap"
                       >
-                        浏览全球 49,000+ 机场 →
+                        {t('app.presets.browseAll')}
                       </button>
                     </div>
                     <div className="grid grid-cols-2 sm:grid-cols-3 gap-2">
@@ -613,7 +628,7 @@ export default function App() {
                                 : 'border-slate-200 bg-slate-50 text-slate-800 hover:border-slate-400'
                             }`}
                           >
-                            <div className="text-xs font-semibold truncate">{preset.airportName}</div>
+                            <div className="text-xs font-semibold truncate">{t(preset.airportNameKey)}</div>
                             <div
                               className={`text-[11px] font-mono tabular-nums ${
                                 isSelected ? 'text-[#F7C600]' : 'text-slate-500'
@@ -650,27 +665,27 @@ export default function App() {
                   <div className="grid grid-cols-2 gap-3">
                     <div>
                       <label className="block text-xs font-medium text-slate-600 mb-1">
-                        停机位编号 (Stand ID)
+                        {t('app.spec.standId')}
                       </label>
                       <input
                         type="text"
                         maxLength={7}
                         value={config.standId}
                         onChange={(e) => updateConfig('standId', e.target.value.toUpperCase())}
-                        placeholder="如 204 / A12"
+                        placeholder={t('app.spec.standIdPlaceholder')}
                         className="w-full min-h-[44px] px-3 py-2 rounded-lg border border-slate-300 font-mono text-base font-bold uppercase text-[#111318] focus:outline-none focus:ring-2 focus:ring-[#111318]"
                       />
                     </div>
                     <div>
                       <label className="block text-xs font-medium text-slate-600 mb-1">
-                        机场四字码 (ICAO)
+                        {t('app.spec.icao')}
                       </label>
                       <input
                         type="text"
                         maxLength={6}
                         value={config.icaoCode}
                         onChange={(e) => updateConfig('icaoCode', e.target.value.toUpperCase())}
-                        placeholder="如 ZSPD / ZBAA"
+                        placeholder={t('app.spec.icaoPlaceholder')}
                         className="w-full min-h-[44px] px-3 py-2 rounded-lg border border-slate-300 font-mono text-base font-bold uppercase text-[#111318] focus:outline-none focus:ring-2 focus:ring-[#111318]"
                       />
                     </div>
@@ -678,27 +693,27 @@ export default function App() {
 
                   <div>
                     <label className="block text-xs font-medium text-slate-600 mb-1">
-                      机位备注 / 翼展等级 (英文与数字，用于 3D 雕刻)
+                      {t('app.spec.subLabel')}
                     </label>
                     <input
                       type="text"
                       maxLength={14}
                       value={config.subLabel}
                       onChange={(e) => updateConfig('subLabel', e.target.value.toUpperCase())}
-                      placeholder="如 CODE E / MAX B77W / GATE 24"
+                      placeholder={t('app.spec.subLabelPlaceholder')}
                       className="w-full min-h-[42px] px-3 py-2 rounded-lg border border-slate-300 font-mono text-sm uppercase text-[#111318] focus:outline-none focus:ring-2 focus:ring-[#111318]"
                     />
                   </div>
 
                   {/* Layout Style Selector */}
                   <div>
-                    <div className="text-xs font-semibold text-slate-700 mb-2">ICAO 标牌版式规范</div>
+                    <div className="text-xs font-semibold text-slate-700 mb-2">{t('app.spec.layoutTitle')}</div>
                     <div className="grid grid-cols-3 gap-2">
                       {(
                         [
-                          { id: 'standard-split', label: '标准双栏牌', dim: '180×80mm' },
-                          { id: 'apron-square', label: '机坪坐标方牌', dim: '150×120mm' },
-                          { id: 'compact-plate', label: '精简铭牌', dim: '120×48mm' },
+                          { id: 'standard-split', labelKey: 'app.layout.standardSplit', dim: '180×80mm' },
+                          { id: 'apron-square', labelKey: 'app.layout.apronSquare', dim: '150×120mm' },
+                          { id: 'compact-plate', labelKey: 'app.layout.compactPlate', dim: '120×48mm' },
                         ] as const
                       ).map((item) => (
                         <button
@@ -711,7 +726,7 @@ export default function App() {
                               : 'border-slate-200 bg-white text-slate-800 hover:border-slate-400'
                           }`}
                         >
-                          <div className="text-xs font-semibold whitespace-nowrap">{item.label}</div>
+                          <div className="text-xs font-semibold whitespace-nowrap">{t(item.labelKey)}</div>
                           <div
                             className={`text-[11px] font-mono tabular-nums mt-0.5 ${
                               config.layout === item.id ? 'text-[#F7C600]' : 'text-slate-500'
@@ -727,14 +742,14 @@ export default function App() {
                   {/* Coordinate Format & Heading Reference */}
                   <div className="grid grid-cols-1 sm:grid-cols-2 gap-3">
                     <div>
-                      <div className="text-xs font-semibold text-slate-700 mb-1.5">经纬度格式</div>
+                      <div className="text-xs font-semibold text-slate-700 mb-1.5">{t('app.spec.coordFormat')}</div>
                       <div className="grid grid-cols-3 gap-1 p-1 rounded-lg bg-slate-100">
                         {(
                           [
-                            { id: 'ddm', label: '度分' },
-                            { id: 'dms', label: '度分秒' },
-                            { id: 'dd', label: '十进制' },
-                          ] as Array<{ id: CoordinateFormat; label: string }>
+                            { id: 'ddm', labelKey: 'app.coordFormat.ddm' },
+                            { id: 'dms', labelKey: 'app.coordFormat.dms' },
+                            { id: 'dd', labelKey: 'app.coordFormat.dd' },
+                          ] as Array<{ id: CoordinateFormat; labelKey: string }>
                         ).map((fmt) => (
                           <button
                             key={fmt.id}
@@ -746,14 +761,14 @@ export default function App() {
                                 : 'text-slate-600 hover:text-[#111318]'
                             }`}
                           >
-                            {fmt.label}
+                            {t(fmt.labelKey)}
                           </button>
                         ))}
                       </div>
                     </div>
 
                     <div>
-                      <div className="text-xs font-semibold text-slate-700 mb-1.5">航向基准</div>
+                      <div className="text-xs font-semibold text-slate-700 mb-1.5">{t('app.spec.headingRef')}</div>
                       <div className="grid grid-cols-2 gap-1 p-1 rounded-lg bg-slate-100">
                         <button
                           type="button"
@@ -764,7 +779,7 @@ export default function App() {
                               : 'text-slate-600 hover:text-[#111318]'
                           }`}
                         >
-                          磁航向 (°M)
+                          {t('app.headingRef.magnetic')}
                         </button>
                         <button
                           type="button"
@@ -775,7 +790,7 @@ export default function App() {
                               : 'text-slate-600 hover:text-[#111318]'
                           }`}
                         >
-                          真航向 (°T)
+                          {t('app.headingRef.true')}
                         </button>
                       </div>
                     </div>
@@ -784,7 +799,7 @@ export default function App() {
                   {config.headingRef === 'T' && (
                     <div>
                       <div className="flex items-center justify-between text-xs mb-1">
-                        <span className="text-slate-600 font-medium">本地磁偏角修正</span>
+                        <span className="text-slate-600 font-medium">{t('app.spec.declination')}</span>
                         <span className="font-mono tabular-nums font-semibold text-[#111318]">
                           {config.magneticDeclination > 0 ? '+' : ''}
                           {config.magneticDeclination}°
@@ -805,7 +820,7 @@ export default function App() {
                   {/* Filament Color Scheme */}
                   <div>
                     <div className="text-xs font-semibold text-slate-700 mb-2">
-                      ICAO 配色与 AMS 耗材方案
+                      {t('app.spec.colorScheme')}
                     </div>
                     <div className="space-y-2">
                       {(Object.keys(COLOR_SCHEMES) as ColorSchemeId[]).map((id) => {
@@ -823,8 +838,8 @@ export default function App() {
                             }`}
                           >
                             <div className="min-w-0">
-                              <div className="text-xs font-bold text-[#111318]">{cs.label}</div>
-                              <div className="text-[11px] text-slate-500 mt-0.5">{cs.subtitle}</div>
+                              <div className="text-xs font-bold text-[#111318]">{t(cs.labelKey)}</div>
+                              <div className="text-[11px] text-slate-500 mt-0.5">{t(cs.subtitleKey)}</div>
                             </div>
                             <div className="flex items-center gap-1.5 shrink-0">
                               <span
@@ -859,7 +874,7 @@ export default function App() {
                           : 'border-slate-200 text-slate-600 hover:border-slate-400'
                       }`}
                     >
-                      黑色边框
+                      {t('app.glyph.borderFrame')}
                     </button>
                     <button
                       type="button"
@@ -873,7 +888,7 @@ export default function App() {
                           : 'border-slate-200 text-slate-600 hover:border-slate-400'
                       }`}
                     >
-                      机头轮廓
+                      {t('app.glyph.aircraftGlyph')}
                     </button>
                     <button
                       type="button"
@@ -891,7 +906,7 @@ export default function App() {
                           : 'border-slate-200 text-slate-600 hover:border-slate-400'
                       }`}
                     >
-                      方向箭头
+                      {t('app.glyph.headingArrow')}
                     </button>
                   </div>
                 </>
@@ -903,22 +918,26 @@ export default function App() {
                   {/* Multi-Color Construction Mode */}
                   <div>
                     <div className="text-xs font-semibold text-slate-700 mb-2">
-                      多色打印工艺结构
+                      {t('app.print.structureTitle')}
                     </div>
                     <div className="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                       {(
                         [
                           {
                             id: 'relief',
-                            title: '浮雕分层（通用）',
-                            desc: '文字凸起于黄底，AMS 自动换色或单头暂停换料均可打印',
+                            titleKey: 'app.printMode.relief.title',
+                            descKey: 'app.printMode.relief.desc',
                           },
                           {
                             id: 'inlay',
-                            title: '平嵌双色（AMS 专用）',
-                            desc: '文字平嵌于顶层，正面朝下贴 PEI 板可获平整磨砂表面',
+                            titleKey: 'app.printMode.inlay.title',
+                            descKey: 'app.printMode.inlay.desc',
                           },
-                        ] as Array<{ id: PrintConstructionMode; title: string; desc: string }>
+                        ] as Array<{
+                          id: PrintConstructionMode;
+                          titleKey: string;
+                          descKey: string;
+                        }>
                       ).map((m) => (
                         <button
                           key={m.id}
@@ -930,13 +949,13 @@ export default function App() {
                               : 'border-slate-200 bg-white text-slate-800 hover:border-slate-400'
                           }`}
                         >
-                          <div className="text-xs font-bold">{m.title}</div>
+                          <div className="text-xs font-bold">{t(m.titleKey)}</div>
                           <div
                             className={`text-[11px] mt-1 leading-relaxed ${
                               config.printMode === m.id ? 'text-slate-300' : 'text-slate-500'
                             }`}
                           >
-                            {m.desc}
+                            {t(m.descKey)}
                           </div>
                         </button>
                       ))}
@@ -947,12 +966,12 @@ export default function App() {
                   <div className="space-y-3.5 pt-1">
                     <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-700">
                       <Ruler className="w-3.5 h-3.5" />
-                      <span>物理尺寸与层厚参数 (mm)</span>
+                      <span>{t('app.print.dimensionsTitle')}</span>
                     </div>
 
                     <div>
                       <div className="flex justify-between text-xs mb-1">
-                        <span className="text-slate-600">标牌宽度 (X)</span>
+                        <span className="text-slate-600">{t('app.print.width')}</span>
                         <span className="font-mono tabular-nums font-semibold">{config.widthMm} mm</span>
                       </div>
                       <input
@@ -968,7 +987,7 @@ export default function App() {
 
                     <div>
                       <div className="flex justify-between text-xs mb-1">
-                        <span className="text-slate-600">标牌高度 (Y)</span>
+                        <span className="text-slate-600">{t('app.print.height')}</span>
                         <span className="font-mono tabular-nums font-semibold">{config.heightMm} mm</span>
                       </div>
                       <input
@@ -985,7 +1004,7 @@ export default function App() {
                     <div className="grid grid-cols-2 gap-4">
                       <div>
                         <div className="flex justify-between text-xs mb-1">
-                          <span className="text-slate-600">底板厚度</span>
+                          <span className="text-slate-600">{t('app.print.baseThickness')}</span>
                           <span className="font-mono tabular-nums font-semibold">
                             {config.baseThicknessMm.toFixed(1)} mm
                           </span>
@@ -1004,7 +1023,9 @@ export default function App() {
                       <div>
                         <div className="flex justify-between text-xs mb-1">
                           <span className="text-slate-600">
-                            {config.printMode === 'inlay' ? '平嵌深度' : '字体凸起高度'}
+                            {config.printMode === 'inlay'
+                              ? t('app.print.inlayDepth')
+                              : t('app.print.legendHeight')}
                           </span>
                           <span className="font-mono tabular-nums font-semibold">
                             {config.legendHeightMm.toFixed(1)} mm
@@ -1025,7 +1046,7 @@ export default function App() {
                     <div className="grid grid-cols-2 gap-4">
                       <div>
                         <div className="flex justify-between text-xs mb-1">
-                          <span className="text-slate-600">外框圆角</span>
+                          <span className="text-slate-600">{t('app.print.cornerRadius')}</span>
                           <span className="font-mono tabular-nums font-semibold">
                             R{config.cornerRadiusMm} mm
                           </span>
@@ -1042,7 +1063,7 @@ export default function App() {
                       </div>
 
                       <div>
-                        <div className="text-xs text-slate-600 mb-1">切片层高</div>
+                        <div className="text-xs text-slate-600 mb-1">{t('app.print.layerHeight')}</div>
                         <div className="grid grid-cols-3 gap-1 p-0.5 rounded-lg bg-slate-100">
                           {[0.12, 0.16, 0.2].map((lh) => (
                             <button
@@ -1065,15 +1086,15 @@ export default function App() {
 
                   {/* Mounting Holes */}
                   <div>
-                    <div className="text-xs font-semibold text-slate-700 mb-2">安装孔位设计</div>
+                    <div className="text-xs font-semibold text-slate-700 mb-2">{t('app.print.mountingTitle')}</div>
                     <div className="grid grid-cols-2 sm:grid-cols-4 gap-2">
                       {(
                         [
-                          { id: 'none', label: '无孔平面' },
-                          { id: 'corners-4', label: '四角 M3 孔' },
-                          { id: 'sides-2', label: '两侧挂孔' },
-                          { id: 'keychain', label: '单侧挂绳孔' },
-                        ] as Array<{ id: MountingStyle; label: string }>
+                          { id: 'none', labelKey: 'app.mounting.none' },
+                          { id: 'corners-4', labelKey: 'app.mounting.corners4' },
+                          { id: 'sides-2', labelKey: 'app.mounting.sides2' },
+                          { id: 'keychain', labelKey: 'app.mounting.keychain' },
+                        ] as Array<{ id: MountingStyle; labelKey: string }>
                       ).map((m) => (
                         <button
                           key={m.id}
@@ -1085,7 +1106,7 @@ export default function App() {
                               : 'border-slate-200 text-slate-700 hover:border-slate-400'
                           }`}
                         >
-                          {m.label}
+                          {t(m.labelKey)}
                         </button>
                       ))}
                     </div>
@@ -1094,7 +1115,7 @@ export default function App() {
                   {/* Color Layer Breakdown Summary */}
                   <div className="pt-2 border-t border-slate-100">
                     <div className="text-xs font-semibold text-slate-700 mb-2">
-                      3MF 内置颜色分层清单
+                      {t('app.print.layerListTitle')}
                     </div>
                     <div className="space-y-1.5">
                       {breakdown.layers.map((layer) => (
@@ -1108,7 +1129,7 @@ export default function App() {
                               style={{ backgroundColor: layer.hex }}
                             />
                             <span className="font-medium text-slate-800 truncate">
-                              槽位 {layer.slot} · {layer.name}
+                              {t('app.print.slotLabel', { slot: layer.slot, name: t(layer.nameKey) })}
                             </span>
                           </div>
                           <span className="font-mono tabular-nums text-slate-500 shrink-0">
@@ -1130,33 +1151,35 @@ export default function App() {
           className="mt-10 pt-8 border-t border-slate-200 grid grid-cols-1 md:grid-cols-3 gap-6"
         >
           <div>
-            <h2 className="text-sm font-bold text-[#111318]">01. 手机现场采集定位与航向</h2>
+            <h2 className="text-sm font-bold text-[#111318]">{t('app.guide.step1Title')}</h2>
             <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
-              用手机浏览器打开本站，点击「开启 GPS 与陀螺仪」并平持手机对准停机位机头停泊方向。待定位精度稳定后点击「锁定当前读数」，即可把实时经纬度与磁航向固化到标牌。
+              {t('app.guide.step1Body')}
             </p>
           </div>
           <div>
-            <h2 className="text-sm font-bold text-[#111318]">02. ICAO 黄底黑字实体建模</h2>
+            <h2 className="text-sm font-bold text-[#111318]">{t('app.guide.step2Title')}</h2>
             <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
-              参照国际民航组织 Annex 14 机位标识规范，采用无自交航空几何字库实时生成水密 3D 网格，支持「浮雕分层」与「AMS 正面朝下平嵌」两种多色结构。
+              {t('app.guide.step2Body')}
             </p>
           </div>
           <div>
-            <h2 className="text-sm font-bold text-[#111318]">03. 一键导入 Bambu Studio 打印</h2>
+            <h2 className="text-sm font-bold text-[#111318]">{t('app.guide.step3Title')}</h2>
             <p className="mt-1.5 text-xs text-slate-600 leading-relaxed">
-              导出的 .3MF 文件内置分色部件、<span className="font-mono">model_settings.config</span> 与 AMS 颜色预设。电脑端可直接协议唤起切片，手机端支持扫码将 3MF 传至电脑立即打印。
+              {t('app.guide.step3BodyBefore')}
+              <span className="font-mono">model_settings.config</span>
+              {t('app.guide.step3BodyAfter')}
             </p>
           </div>
         </section>
 
         <footer className="mt-8 pt-5 border-t border-slate-200/80 text-xs text-slate-500">
-          <div>Apron3D · ICAO 停机位标牌与多色 3MF 生成器</div>
+          <div>{t('app.footer.tagline')}</div>
         </footer>
       </main>
 
       {/* Mobile Fixed Thumb-Zone Bottom Tab Bar (< 8% mobile viewport height) */}
       <nav
-        aria-label="移动端主导航"
+        aria-label={t('app.mobileNav.ariaLabel')}
         className="lg:hidden fixed bottom-0 left-0 right-0 z-40 bg-white/95 border-t border-slate-200 pb-safe"
       >
         <div className="grid grid-cols-5 items-center h-14">
@@ -1168,7 +1191,7 @@ export default function App() {
             }`}
           >
             <Compass className="w-5 h-5" />
-            <span className="text-[10px] font-semibold">传感器</span>
+            <span className="text-[10px] font-semibold">{t('app.tabs.sensors')}</span>
           </button>
           <button
             type="button"
@@ -1178,7 +1201,7 @@ export default function App() {
             }`}
           >
             <Globe className="w-5 h-5" />
-            <span className="text-[10px] font-semibold">机场库</span>
+            <span className="text-[10px] font-semibold">{t('app.mobileNav.airports')}</span>
           </button>
           <button
             type="button"
@@ -1188,7 +1211,7 @@ export default function App() {
             }`}
           >
             <SlidersHorizontal className="w-5 h-5" />
-            <span className="text-[10px] font-semibold">规范</span>
+            <span className="text-[10px] font-semibold">{t('app.mobileNav.spec')}</span>
           </button>
           <button
             type="button"
@@ -1198,7 +1221,7 @@ export default function App() {
             }`}
           >
             <Layers className="w-5 h-5" />
-            <span className="text-[10px] font-semibold">分层</span>
+            <span className="text-[10px] font-semibold">{t('app.mobileNav.layers')}</span>
           </button>
           <button
             type="button"
@@ -1206,7 +1229,7 @@ export default function App() {
             className="min-h-[44px] flex flex-col items-center justify-center gap-0.5 text-[#111318] bg-[#F7C600]/25"
           >
             <Printer className="w-5 h-5" />
-            <span className="text-[10px] font-bold">导出</span>
+            <span className="text-[10px] font-bold">{t('app.mobileNav.export')}</span>
           </button>
         </div>
       </nav>

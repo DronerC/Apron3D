@@ -1,4 +1,5 @@
 import { useCallback, useEffect, useRef, useState } from 'react';
+import i18n from '../i18n';
 import type { TelemetryState } from '../types/sign';
 
 interface DeviceOrientationEventWithWebkit extends DeviceOrientationEvent {
@@ -146,7 +147,7 @@ export function useSensors(options?: UseSensorsOptions) {
       setState((prev) => ({
         ...prev,
         gpsStatus: 'unsupported',
-        gpsError: '当前浏览器不支持 GPS 定位接口，请手动输入坐标或选用机场模板。',
+        gpsError: i18n.t('sensors.gpsUnsupported'),
       }));
       return;
     }
@@ -177,15 +178,15 @@ export function useSensors(options?: UseSensorsOptions) {
         }
       },
       (err) => {
-        let msg = '无法获取 GPS 定位信号。';
+        let msg = i18n.t('sensors.gpsFailed');
         let status: TelemetryState['gpsStatus'] = 'error';
         if (err.code === err.PERMISSION_DENIED) {
           status = 'denied';
-          msg = '定位权限被拒绝，请在手机浏览器设置中允许访问位置信息。';
+          msg = i18n.t('sensors.gpsPermissionDenied');
         } else if (err.code === err.POSITION_UNAVAILABLE) {
-          msg = '定位服务暂时不可用，请移至室外开阔处或手动输入坐标。';
+          msg = i18n.t('sensors.gpsPositionUnavailable');
         } else if (err.code === err.TIMEOUT) {
-          msg = 'GPS 搜星超时，可继续重试或直接手动输入经纬度。';
+          msg = i18n.t('sensors.gpsTimeout');
         }
         setState((prev) => ({ ...prev, gpsStatus: status, gpsError: msg }));
       },
@@ -202,7 +203,7 @@ export function useSensors(options?: UseSensorsOptions) {
       setState((prev) => ({
         ...prev,
         gyroStatus: 'unsupported',
-        gyroError: '当前设备不支持陀螺仪 / 电子罗盘传感器。',
+        gyroError: i18n.t('sensors.gyroUnsupported'),
       }));
       return;
     }
@@ -217,7 +218,7 @@ export function useSensors(options?: UseSensorsOptions) {
           setState((prev) => ({
             ...prev,
             gyroStatus: 'denied',
-            gyroError: 'iOS 运动与方向权限被拒绝，请在 Safari 设置中允许访问。',
+            gyroError: i18n.t('sensors.gyroPermissionDenied'),
           }));
           return;
         }
@@ -225,7 +226,7 @@ export function useSensors(options?: UseSensorsOptions) {
         setState((prev) => ({
           ...prev,
           gyroStatus: 'error',
-          gyroError: '需通过 HTTPS 访问并点击按钮授权 iOS 陀螺仪权限。',
+          gyroError: i18n.t('sensors.gyroHttpsRequired'),
         }));
         return;
       }
@@ -248,7 +249,7 @@ export function useSensors(options?: UseSensorsOptions) {
           return {
             ...prev,
             gyroStatus: 'unsupported',
-            gyroError: '未检测到陀螺仪数据（桌面端无硬件罗盘时，可直接拖动下方罗盘或输入航向角）。',
+            gyroError: i18n.t('sensors.gyroNoData'),
           };
         }
         return prev;

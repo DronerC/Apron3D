@@ -59,8 +59,9 @@ Apron3D/
 ├── public/data/airports-db.zip # 浏览器端离线机场库
 ├── src/
 │   ├── App.tsx                 # 主工作台
-│   ├── components/             # 3D 视口、2D 蓝图、罗盘、导出弹窗、机场选择器
+│   ├── components/             # 3D 视口、2D 蓝图、罗盘、导出弹窗、机场选择器、语言切换
 │   ├── hooks/useSensors.ts     # GPS 与陀螺仪采集
+│   ├── i18n/                   # i18next 初始化、IP 语言识别、8 语言词典
 │   ├── lib/                    # 几何、字库、3MF 打包、配置分享、坐标格式化
 │   └── types/sign.ts           # 标牌配置类型
 └── vite.config.ts
@@ -72,6 +73,14 @@ Apron3D/
 - **构建：** Vite 8
 - **服务端：** Express（开发期与 Vite 中间件集成）
 - **打包与编码：** JSZip（3MF 与离线机场库）、qrcode
+
+## 多语言支持
+
+- 支持 8 种界面语言：简体中文、繁體中文、English、日本語、한국어、Español、Français、Deutsch。
+- 页面右上角下拉菜单可随时切换，手动选择会保存在浏览器 `localStorage` 中并优先生效。
+- 首次访问时通过公开 Geo-IP 服务（`ipwho.is`，失败回退 `ipapi.co`）判断所在国家并自动匹配语言；请求失败或超时则回退浏览器语言（`navigator.language`）。
+- 词典位于 `src/i18n/locales/*.json`，按模块划分命名空间（`app`、`airports`、`export`、`viewport`、`blueprint`、`compass`、`schemes`、`presets`、`sensors`、`core`）。
+- 机场库中的国家/大洲名称：中文界面使用中文字段，其余语言回退英文字段。
 
 ## 注意事项
 

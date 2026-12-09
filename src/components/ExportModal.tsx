@@ -1,4 +1,5 @@
 import React, { useEffect, useState } from 'react';
+import { Trans, useTranslation } from 'react-i18next';
 import QRCode from 'qrcode';
 import { Check, Copy, Download, ExternalLink, Layers, Printer, X } from 'lucide-react';
 import type { SignConfig } from '../types/sign';
@@ -31,6 +32,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
   initialAction = 'bambu',
   onClose,
 }) => {
+  const { t } = useTranslation();
   const [loading, setLoading] = useState(false);
   const [error, setError] = useState<string | null>(null);
   const [built, setBuilt] = useState<Built3MFState | null>(null);
@@ -125,7 +127,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
         launchBambuProtocol(bambuProtocolUrl);
       }
     } catch (err) {
-      setError(err instanceof Error ? err.message : '生成 3MF 文件时出错，请重试。');
+      setError(err instanceof Error ? err.message : t('export.buildError'));
     } finally {
       setLoading(false);
     }
@@ -177,17 +179,17 @@ export const ExportModal: React.FC<ExportModalProps> = ({
         <div className="flex items-center justify-between px-5 py-4 border-b border-slate-200">
           <div>
             <h2 id="export-modal-title" className="text-base font-bold text-[#111318]">
-              Bambu Studio 多色 3MF 导出与打印
+              {t('export.title')}
             </h2>
             <p className="text-xs text-slate-500 mt-0.5">
-              浏览器本地生成 · 已内置 AMS 耗材颜色、多体部件映射与分层参数
+              {t('export.subtitle')}
             </p>
           </div>
           <button
             type="button"
             onClick={onClose}
             className="min-h-[40px] min-w-[40px] flex items-center justify-center rounded-lg text-slate-500 hover:text-slate-900 hover:bg-slate-100 transition-colors"
-            aria-label="关闭导出窗口"
+            aria-label={t('export.closeAriaLabel')}
           >
             <X className="w-5 h-5" />
           </button>
@@ -206,10 +208,10 @@ export const ExportModal: React.FC<ExportModalProps> = ({
               />
               <div className="text-xs leading-relaxed">
                 <div className="font-semibold text-slate-900">
-                  平嵌模式自动翻转 180°（正面朝下贴 PEI 板打印）
+                  {t('export.inlayFlipTitle')}
                 </div>
                 <div className="text-slate-600 mt-0.5">
-                  推荐开启：文字与黄底同步贴合纹理 PEI 板，成品正面获得磨砂质感且完全平整。
+                  {t('export.inlayFlipHint')}
                 </div>
               </div>
             </label>
@@ -218,7 +220,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
           {/* Loading or Error */}
           {loading && (
             <div className="py-8 text-center text-sm text-slate-600">
-              正在本地封装多色 3MF 网格与 Bambu Studio AMS 配置文件...
+              {t('export.loading')}
             </div>
           )}
 
@@ -240,7 +242,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
                     className="min-h-[48px] px-4 py-3 rounded-xl bg-[#F7C600] hover:bg-[#e5b800] text-[#111318] font-bold text-sm flex items-center justify-center gap-2 transition-colors whitespace-nowrap"
                   >
                     <Printer className="w-4 h-4 shrink-0" />
-                    <span>一键唤起 Bambu Studio</span>
+                    <span>{t('export.launchBambu')}</span>
                   </button>
                 )}
 
@@ -256,20 +258,31 @@ export const ExportModal: React.FC<ExportModalProps> = ({
                   <Download className="w-4 h-4 shrink-0" />
                   <span>
                     {built.bambuProtocolUrl
-                      ? '下载多色 .3MF 文件'
-                      : '下载多色 .3MF（双击直接导入 Bambu Studio）'}
+                      ? t('export.downloadWithProtocol')
+                      : t('export.download')}
                   </span>
                 </button>
               </div>
 
               {launchedProtocol ? (
                 <p className="text-xs text-slate-600 leading-relaxed">
-                  已发送 <span className="font-mono">bambustudio://</span> 打开指令。若电脑未自动弹出切片软件，请点击下载 <span className="font-mono">.3MF</span> 后直接双击或拖入 Bambu Studio。
+                  <Trans
+                    i18nKey="export.protocolSent"
+                    components={{
+                      protocol: <span className="font-mono" />,
+                      ext: <span className="font-mono" />,
+                    }}
+                  />
                 </p>
               ) : (
                 !built.bambuProtocolUrl && (
                   <p className="text-xs text-slate-600 leading-relaxed">
-                    下载完成后直接双击 <span className="font-mono">.3MF</span> 或拖入 Bambu Studio / OrcaSlicer，软件会自动识别分色部件与 AMS 槽位耗材颜色。
+                    <Trans
+                      i18nKey="export.downloadHint"
+                      components={{
+                        ext: <span className="font-mono" />,
+                      }}
+                    />
                   </p>
                 )
               )}
@@ -282,16 +295,22 @@ export const ExportModal: React.FC<ExportModalProps> = ({
                 <span aria-hidden="true">·</span>
                 <span>{(built.sizeBytes / 1024).toFixed(1)} KB</span>
                 <span aria-hidden="true">·</span>
-                <span>{built.partCount} 个分色部件</span>
+                <span>{t('export.partCount', { parts: built.partCount })}</span>
                 <span aria-hidden="true">·</span>
-                <span>{built.triangleCount.toLocaleString()} 三角面</span>
+                <span>
+                  {t('export.triangleCount', {
+                    triangles: built.triangleCount.toLocaleString(),
+                  })}
+                </span>
               </div>
 
               {/* AMS Slot & Color Layer Manifest */}
               <div>
                 <div className="flex items-center gap-1.5 text-xs font-semibold text-slate-900 mb-2.5">
                   <Layers className="w-4 h-4 text-slate-700" />
-                  <span>AMS 耗材槽位与分层换料表（层高 {config.layerHeightMm} mm）</span>
+                  <span>
+                    {t('export.amsManifestTitle', { layerHeight: config.layerHeightMm })}
+                  </span>
                 </div>
                 <div className="divide-y divide-slate-100 border border-slate-200 rounded-xl overflow-hidden">
                   {breakdown.layers.map((layer) => (
@@ -306,7 +325,10 @@ export const ExportModal: React.FC<ExportModalProps> = ({
                         />
                         <div className="min-w-0">
                           <div className="font-semibold text-slate-900 truncate">
-                            AMS 槽位 {layer.slot} · {layer.name}
+                            {t('export.amsSlotLabel', {
+                              slot: layer.slot,
+                              name: t(layer.nameKey),
+                            })}
                           </div>
                           <div className="text-[11px] text-slate-500 font-mono tabular-nums">
                             {layer.hex} ·{' '}
@@ -320,7 +342,10 @@ export const ExportModal: React.FC<ExportModalProps> = ({
                       </div>
                       <div className="text-right font-mono tabular-nums shrink-0">
                         <div className="font-semibold text-slate-900">
-                          第 {layer.layerStart}–{layer.layerEnd} 层
+                          {t('export.layerRange', {
+                            start: layer.layerStart,
+                            end: layer.layerEnd,
+                          })}
                         </div>
                         <div className="text-[11px] text-slate-500">
                           Z {layer.zStartMm}–{layer.zEndMm}mm · ~{layer.estimatedGrams}g
@@ -332,12 +357,18 @@ export const ExportModal: React.FC<ExportModalProps> = ({
 
                 {breakdown.pauseLayerForSingleExtruder !== null && (
                   <p className="mt-2 text-xs text-slate-600">
-                    无 AMS 单色打印机提示：在切片预览滑块拖动至{' '}
-                    <span className="font-mono font-semibold text-slate-900">
-                      第 {breakdown.pauseLayerForSingleExtruder} 层 (Z ={' '}
-                      {config.baseThicknessMm.toFixed(2)} mm)
-                    </span>{' '}
-                    右键添加「暂停打印 (M600)」手动换黑色料丝即可双色打印。
+                    <Trans
+                      i18nKey="export.pauseHint"
+                      values={{
+                        layer: breakdown.pauseLayerForSingleExtruder,
+                        z: config.baseThicknessMm.toFixed(2),
+                      }}
+                      components={{
+                        target: (
+                          <span className="font-mono font-semibold text-slate-900" />
+                        ),
+                      }}
+                    />
                   </p>
                 )}
               </div>
@@ -347,17 +378,17 @@ export const ExportModal: React.FC<ExportModalProps> = ({
                 {built.qrDataUrl && (
                   <img
                     src={built.qrDataUrl}
-                    alt="手机传电脑标牌配置同步二维码"
+                    alt={t('export.qrAlt')}
                     className="w-28 h-28 rounded-lg border border-slate-200 bg-white p-1 shrink-0"
                     referrerPolicy="no-referrer"
                   />
                 )}
                 <div className="flex-1 min-w-0 w-full space-y-2">
                   <div className="text-xs font-semibold text-slate-900">
-                    手机现场采集 → 电脑端同步导出（纯静态无过期）
+                    {t('export.qrTitle')}
                   </div>
                   <p className="text-xs text-slate-600 leading-relaxed">
-                    标牌经纬度、航向与尺寸参数已编码进链接。手机采集完后，在电脑打开此链接或扫码即可直接下载同一份多色 3MF。
+                    {t('export.qrDesc')}
                   </p>
                   <div className="flex items-center gap-2">
                     <input
@@ -376,7 +407,7 @@ export const ExportModal: React.FC<ExportModalProps> = ({
                       ) : (
                         <Copy className="w-3.5 h-3.5" />
                       )}
-                      <span>{copied ? '已复制' : '复制链接'}</span>
+                      <span>{copied ? t('export.copied') : t('export.copyLink')}</span>
                     </button>
                   </div>
                 </div>
@@ -387,14 +418,14 @@ export const ExportModal: React.FC<ExportModalProps> = ({
           {/* Secondary STL fallback */}
           {!loading && (
             <div className="flex items-center justify-between pt-2 border-t border-slate-100 text-xs text-slate-500">
-              <span>需要通用单文件网格？</span>
+              <span>{t('export.stlFallbackPrompt')}</span>
               <button
                 type="button"
                 onClick={handleDownloadStl}
                 className="text-slate-700 hover:text-slate-950 font-medium underline underline-offset-4 flex items-center gap-1 whitespace-nowrap"
               >
                 <ExternalLink className="w-3.5 h-3.5" />
-                <span>下载合并 Binary STL</span>
+                <span>{t('export.downloadStl')}</span>
               </button>
             </div>
           )}

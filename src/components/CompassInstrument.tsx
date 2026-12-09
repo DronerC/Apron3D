@@ -1,4 +1,5 @@
 import React, { useCallback, useRef } from 'react';
+import { useTranslation } from 'react-i18next';
 import { formatCardinal, normalizeHeading } from '../lib/geoFormat';
 
 interface CompassInstrumentProps {
@@ -22,6 +23,7 @@ export const CompassInstrument: React.FC<CompassInstrumentProps> = ({
   isLocked,
   onManualHeadingChange,
 }) => {
+  const { t } = useTranslation();
   const svgRef = useRef<SVGSVGElement | null>(null);
   const draggingRef = useRef(false);
 
@@ -81,7 +83,7 @@ export const CompassInstrument: React.FC<CompassInstrumentProps> = ({
           onPointerUp={handlePointerUp}
           onPointerCancel={handlePointerUp}
           role="slider"
-          aria-label="停机位机头航向罗盘"
+          aria-label={t('compass.ariaLabel')}
           aria-valuemin={0}
           aria-valuemax={359}
           aria-valuenow={normHeading}
@@ -199,10 +201,16 @@ export const CompassInstrument: React.FC<CompassInstrumentProps> = ({
       </div>
 
       <div className="mt-2 flex items-center justify-center gap-2 text-xs text-slate-500">
-        <span>{isLiveGyro ? (isLocked ? '陀螺仪已锁定' : '陀螺仪实时追踪') : '拖动罗盘或手动微调'}</span>
+        <span>
+          {isLiveGyro
+            ? isLocked
+              ? t('compass.gyroLocked')
+              : t('compass.gyroLiveTracking')
+            : t('compass.manualHint')}
+        </span>
         <span aria-hidden="true">·</span>
         <span className="font-mono tabular-nums">
-          俯仰 {Math.round(pitchDeg)}° / 横滚 {Math.round(rollDeg)}°
+          {t('compass.tiltReadout', { pitch: Math.round(pitchDeg), roll: Math.round(rollDeg) })}
         </span>
       </div>
     </div>

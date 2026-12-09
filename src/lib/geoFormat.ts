@@ -5,9 +5,13 @@ export const COLOR_SCHEMES: Record<ColorSchemeId, ColorScheme> = {
     id: 'icao-yellow-black',
     label: 'ICAO 标准黄底黑字',
     subtitle: 'Annex 14 航空黄 + 哑光炭黑（2色 AMS）',
+    labelKey: 'schemes.icaoYellowBlack.label',
+    subtitleKey: 'schemes.icaoYellowBlack.subtitle',
     base: {
       slot: 1,
       name: '航空警示黄',
+      nameKey: 'schemes.filament.aviationYellow',
+      inlayLayerNameKey: 'schemes.layers.aviationYellowInlay',
       bambuMaterial: 'Bambu PLA Basic Sunflower Yellow',
       hex: '#F7C600',
       role: 'base',
@@ -15,6 +19,8 @@ export const COLOR_SCHEMES: Record<ColorSchemeId, ColorScheme> = {
     legend: {
       slot: 2,
       name: '哑光炭黑',
+      nameKey: 'schemes.filament.matteCharcoal',
+      inlayLayerNameKey: 'schemes.layers.matteCharcoalInlay',
       bambuMaterial: 'Bambu PLA Matte Charcoal',
       hex: '#18181B',
       role: 'legend',
@@ -24,9 +30,13 @@ export const COLOR_SCHEMES: Record<ColorSchemeId, ColorScheme> = {
     id: 'amber-carbon',
     label: '机坪琥珀黄 / 碳纤黑',
     subtitle: '高对比工程暖黄 + 哑光黑（2色 AMS）',
+    labelKey: 'schemes.amberCarbon.label',
+    subtitleKey: 'schemes.amberCarbon.subtitle',
     base: {
       slot: 1,
       name: '工程琥珀黄',
+      nameKey: 'schemes.filament.engineeringAmber',
+      inlayLayerNameKey: 'schemes.layers.engineeringAmberInlay',
       bambuMaterial: 'Bambu PLA Basic Gold/Amber',
       hex: '#F2A900',
       role: 'base',
@@ -34,6 +44,8 @@ export const COLOR_SCHEMES: Record<ColorSchemeId, ColorScheme> = {
     legend: {
       slot: 2,
       name: '碳纤哑黑',
+      nameKey: 'schemes.filament.carbonMatteBlack',
+      inlayLayerNameKey: 'schemes.layers.carbonMatteBlackInlay',
       bambuMaterial: 'Bambu PLA-CF Black',
       hex: '#141518',
       role: 'legend',
@@ -43,9 +55,13 @@ export const COLOR_SCHEMES: Record<ColorSchemeId, ColorScheme> = {
     id: 'icao-tricolor',
     label: '三色航向高亮版',
     subtitle: '航空黄底 + 黑字 + 安全红航向标识（3色 AMS）',
+    labelKey: 'schemes.icaoTricolor.label',
+    subtitleKey: 'schemes.icaoTricolor.subtitle',
     base: {
       slot: 1,
       name: '航空警示黄',
+      nameKey: 'schemes.filament.aviationYellow',
+      inlayLayerNameKey: 'schemes.layers.aviationYellowInlay',
       bambuMaterial: 'Bambu PLA Basic Sunflower Yellow',
       hex: '#F7C600',
       role: 'base',
@@ -53,6 +69,8 @@ export const COLOR_SCHEMES: Record<ColorSchemeId, ColorScheme> = {
     legend: {
       slot: 2,
       name: '哑光炭黑',
+      nameKey: 'schemes.filament.matteCharcoal',
+      inlayLayerNameKey: 'schemes.layers.matteCharcoalInlay',
       bambuMaterial: 'Bambu PLA Matte Charcoal',
       hex: '#18181B',
       role: 'legend',
@@ -60,6 +78,8 @@ export const COLOR_SCHEMES: Record<ColorSchemeId, ColorScheme> = {
     accent: {
       slot: 3,
       name: '航空安全红',
+      nameKey: 'schemes.filament.aviationSafetyRed',
+      inlayLayerNameKey: 'schemes.layers.aviationSafetyRedInlay',
       bambuMaterial: 'Bambu PLA Basic Red',
       hex: '#D62828',
       role: 'accent',
@@ -71,6 +91,7 @@ export const AIRPORT_PRESETS: AirportStandPreset[] = [
   {
     id: 'zspd-204',
     airportName: '上海浦东 T2',
+    airportNameKey: 'presets.zspd',
     icaoCode: 'ZSPD',
     standId: '204',
     subLabel: 'CODE E',
@@ -82,6 +103,7 @@ export const AIRPORT_PRESETS: AirportStandPreset[] = [
   {
     id: 'zbaa-512',
     airportName: '北京首都 T3',
+    airportNameKey: 'presets.zbaa',
     icaoCode: 'ZBAA',
     standId: '512',
     subLabel: 'CODE E',
@@ -93,6 +115,7 @@ export const AIRPORT_PRESETS: AirportStandPreset[] = [
   {
     id: 'vhhh-n28',
     airportName: '香港赤鱲角',
+    airportNameKey: 'presets.vhhh',
     icaoCode: 'VHHH',
     standId: 'N28',
     subLabel: 'MAX B77W',
@@ -104,6 +127,7 @@ export const AIRPORT_PRESETS: AirportStandPreset[] = [
   {
     id: 'zggg-122',
     airportName: '广州白云 T2',
+    airportNameKey: 'presets.zggg',
     icaoCode: 'ZGGG',
     standId: '122',
     subLabel: 'CODE C',
@@ -115,6 +139,7 @@ export const AIRPORT_PRESETS: AirportStandPreset[] = [
   {
     id: 'rjtt-108',
     airportName: '东京羽田 T3',
+    airportNameKey: 'presets.rjtt',
     icaoCode: 'RJTT',
     standId: '108',
     subLabel: 'CODE E',
@@ -247,6 +272,7 @@ export function calculateLayerBreakdown(config: SignConfig): {
       {
         slot: scheme.base.slot,
         name: scheme.base.name,
+        nameKey: scheme.base.nameKey,
         hex: scheme.base.hex,
         zStartMm: 0,
         zEndMm: Number(config.baseThicknessMm.toFixed(2)),
@@ -257,6 +283,7 @@ export function calculateLayerBreakdown(config: SignConfig): {
       {
         slot: scheme.legend.slot,
         name: scheme.legend.name,
+        nameKey: scheme.legend.nameKey,
         hex: scheme.legend.hex,
         zStartMm: Number(config.baseThicknessMm.toFixed(2)),
         zEndMm: totalHeightMm,
@@ -273,6 +300,7 @@ export function calculateLayerBreakdown(config: SignConfig): {
       layers.push({
         slot: scheme.accent.slot,
         name: scheme.accent.name,
+        nameKey: scheme.accent.nameKey,
         hex: scheme.accent.hex,
         zStartMm: Number(config.baseThicknessMm.toFixed(2)),
         zEndMm: totalHeightMm,
@@ -310,6 +338,7 @@ export function calculateLayerBreakdown(config: SignConfig): {
     {
       slot: scheme.base.slot,
       name: `${scheme.base.name}（主体+平嵌底）`,
+      nameKey: scheme.base.inlayLayerNameKey,
       hex: scheme.base.hex,
       zStartMm: 0,
       zEndMm: Number(config.baseThicknessMm.toFixed(2)),
@@ -320,6 +349,7 @@ export function calculateLayerBreakdown(config: SignConfig): {
     {
       slot: scheme.legend.slot,
       name: `${scheme.legend.name}（顶面平嵌）`,
+      nameKey: scheme.legend.inlayLayerNameKey,
       hex: scheme.legend.hex,
       zStartMm: backingThickness,
       zEndMm: Number(config.baseThicknessMm.toFixed(2)),
@@ -333,6 +363,7 @@ export function calculateLayerBreakdown(config: SignConfig): {
     layers.push({
       slot: scheme.accent.slot,
       name: `${scheme.accent.name}（航向平嵌）`,
+      nameKey: scheme.accent.inlayLayerNameKey,
       hex: scheme.accent.hex,
       zStartMm: backingThickness,
       zEndMm: Number(config.baseThicknessMm.toFixed(2)),

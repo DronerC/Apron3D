@@ -1,0 +1,16 @@
+{
+  "viewport": {
+    "webglUnsupported": "This browser does not support WebGL 3D rendering. Switch to the 2D construction blueprint to view an accurate drawing.",
+    "webglContextLost": "The WebGL context is suspended. Waiting for it to recover, or switch to the 2D drawing.",
+    "expandControls": "Expand view controls",
+    "collapseControls": "Collapse control bar",
+    "presetIso": "Isometric",
+    "presetTop": "Top-down",
+    "presetSide": "Side section",
+    "buildPlateToggleTitle": "Toggle the Bambu PEI build plate display",
+    "buildPlateLabel": "PEI Plate",
+    "layerSplitLabel": "Color layers",
+    "layerSplitAria": "AMS multi-color layer explosion preview",
+    "resetLayerSplit": "Reset layers"
+  }
+}

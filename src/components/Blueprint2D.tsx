@@ -1,4 +1,5 @@
 import React, { useMemo } from 'react';
+import { useTranslation } from 'react-i18next';
 import type { SignConfig } from '../types/sign';
 import { shapeToSvgPath } from '../lib/aviationFont';
 import { calculateLayerBreakdown, COLOR_SCHEMES } from '../lib/geoFormat';
@@ -13,6 +14,7 @@ interface Blueprint2DProps {
  * Renders the exact vector contours that are extruded into the 3D WebGL model and 3MF file.
  */
 export const Blueprint2D: React.FC<Blueprint2DProps> = ({ config }) => {
+  const { t } = useTranslation();
   const plan = useMemo(() => buildSign2DPlan(config), [config]);
   const scheme = COLOR_SCHEMES[config.colorScheme];
   const breakdown = useMemo(() => calculateLayerBreakdown(config), [config]);
@@ -45,12 +47,12 @@ export const Blueprint2D: React.FC<Blueprint2DProps> = ({ config }) => {
       {/* Top Blueprint Header */}
       <div className="flex flex-wrap items-center justify-between gap-2 text-xs text-slate-400 border-b border-slate-700/70 pb-3">
         <div className="flex items-center gap-2 font-mono tabular-nums">
-          <span className="text-slate-200 font-semibold">ICAO ANNEX 14 工程施工图</span>
+          <span className="text-slate-200 font-semibold">{t('blueprint.drawingTitle')}</span>
           <span aria-hidden="true">·</span>
-          <span>比例 1:1 (mm)</span>
+          <span>{t('blueprint.scaleLabel')}</span>
         </div>
         <div className="font-mono tabular-nums text-slate-300">
-          {W} × {H} × {breakdown.totalHeightMm} mm ({config.printMode === 'inlay' ? '平嵌双色' : '浮雕分层'})
+          {W} × {H} × {breakdown.totalHeightMm} mm ({config.printMode === 'inlay' ? t('blueprint.modeInlay') : t('blueprint.modeRelief')})
         </div>
       </div>
 
@@ -60,7 +62,7 @@ export const Blueprint2D: React.FC<Blueprint2DProps> = ({ config }) => {
           viewBox={`${originX} ${originY} ${viewW} ${viewH}`}
           className="w-full h-full max-h-[340px]"
           role="img"
-          aria-label="停机位标牌 2D 工程图纸"
+          aria-label={t('blueprint.drawingAria')}
         >
           <defs>
             <pattern id="bpGrid" width="10" height="10" patternUnits="userSpaceOnUse">
@@ -144,9 +146,12 @@ export const Blueprint2D: React.FC<Blueprint2DProps> = ({ config }) => {
       {/* Z-Axis Layer Cross-Section Schematic */}
       <div className="border-t border-slate-700/70 pt-3">
         <div className="flex items-center justify-between text-xs text-slate-400 mb-2">
-          <span>Z 轴多色分层剖面示意图（层高 {config.layerHeightMm} mm）</span>
+          <span>{t('blueprint.layerSectionTitle', { layerHeight: config.layerHeightMm })}</span>
           <span className="font-mono tabular-nums text-slate-300">
-            总计 {breakdown.totalLayers} 层 · {breakdown.totalHeightMm} mm
+            {t('blueprint.totalLayersSummary', {
+              layers: breakdown.totalLayers,
+              height: breakdown.totalHeightMm,
+            })}
           </span>
         </div>
 
@@ -178,7 +183,7 @@ export const Blueprint2D: React.FC<Blueprint2DProps> = ({ config }) => {
                   />
                 </div>
                 <div className="text-[11px] text-slate-300 shrink-0">
-                  AMS 槽位 2{scheme.accent ? '/3' : ''} 浮雕字层
+                  {t('blueprint.reliefLegendLayer', { slots: scheme.accent ? '2/3' : '2' })}
                 </div>
               </div>
               <div className="flex items-center gap-3">
@@ -189,14 +194,16 @@ export const Blueprint2D: React.FC<Blueprint2DProps> = ({ config }) => {
                   className="flex-1 h-5 rounded-xs"
                   style={{ backgroundColor: scheme.base.hex }}
                 />
-                <div className="text-[11px] text-slate-300 shrink-0">AMS 槽位 1 黄底基座</div>
+                <div className="text-[11px] text-slate-300 shrink-0">
+                  {t('blueprint.reliefBaseLayer')}
+                </div>
               </div>
             </>
           ) : (
             <>
               <div className="flex items-center gap-3">
                 <div className="w-28 text-[11px] font-mono tabular-nums text-slate-400 shrink-0">
-                  顶面平嵌层
+                  {t('blueprint.inlayTopLayer')}
                 </div>
                 <div className="flex-1 h-4 flex overflow-hidden rounded-t-xs">
                   <div className="w-6 h-full" style={{ backgroundColor: scheme.base.hex }} />
@@ -210,17 +217,21 @@ export const Blueprint2D: React.FC<Blueprint2DProps> = ({ config }) => {
                   <div className="w-4 h-full" style={{ backgroundColor: scheme.legend.hex }} />
                   <div className="w-6 h-full" style={{ backgroundColor: scheme.base.hex }} />
                 </div>
-                <div className="text-[11px] text-slate-300 shrink-0">AMS 同层多色平嵌</div>
+                <div className="text-[11px] text-slate-300 shrink-0">
+                  {t('blueprint.inlaySameLayerLegend')}
+                </div>
               </div>
               <div className="flex items-center gap-3">
                 <div className="w-28 text-[11px] font-mono tabular-nums text-slate-400 shrink-0">
-                  底板支撑层
+                  {t('blueprint.inlayBaseLayer')}
                 </div>
                 <div
                   className="flex-1 h-5 rounded-b-xs"
                   style={{ backgroundColor: scheme.base.hex }}
                 />
-                <div className="text-[11px] text-slate-300 shrink-0">AMS 槽位 1 纯黄背板</div>
+                <div className="text-[11px] text-slate-300 shrink-0">
+                  {t('blueprint.inlayBackplate')}
+                </div>
               </div>
             </>
           )}

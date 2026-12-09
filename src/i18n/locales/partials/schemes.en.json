@@ -1,0 +1,30 @@
+{
+  "schemes": {
+    "icaoYellowBlack": {
+      "label": "ICAO Standard Yellow / Black",
+      "subtitle": "Annex 14 aviation yellow + matte charcoal (2-color AMS)"
+    },
+    "amberCarbon": {
+      "label": "Apron Amber / Carbon Black",
+      "subtitle": "High-contrast engineering warm yellow + matte black (2-color AMS)"
+    },
+    "icaoTricolor": {
+      "label": "Tricolor Heading Highlight",
+      "subtitle": "Aviation yellow base + black legend + safety red heading mark (3-color AMS)"
+    },
+    "filament": {
+      "aviationYellow": "Aviation Warning Yellow",
+      "matteCharcoal": "Matte Charcoal",
+      "engineeringAmber": "Engineering Amber",
+      "carbonMatteBlack": "Carbon Matte Black",
+      "aviationSafetyRed": "Aviation Safety Red"
+    },
+    "layers": {
+      "aviationYellowInlay": "Aviation Warning Yellow (body + inlay base)",
+      "engineeringAmberInlay": "Engineering Amber (body + inlay base)",
+      "matteCharcoalInlay": "Matte Charcoal (top inlay)",
+      "carbonMatteBlackInlay": "Carbon Matte Black (top inlay)",
+      "aviationSafetyRedInlay": "Aviation Safety Red (heading inlay)"
+    }
+  }
+}
