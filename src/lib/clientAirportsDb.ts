@@ -1,4 +1,5 @@
 import JSZip from 'jszip';
+import i18n from '../i18n';
 
 export type AirportSizeCode = 'L' | 'M' | 'S' | 'W';
 
@@ -16,6 +17,8 @@ export interface ClientAirportItem {
   countryNameEn: string;
   region: string;
   regionName: string;
+  /** 地区英文显示名 / English display name of the region */
+  regionNameEn: string;
   municipality: string;
   distanceKm?: number;
 }
@@ -173,7 +176,7 @@ async function buildClientIndex(): Promise<ClientAirportsIndex> {
 
   const resp = await fetch(zipUrl);
   if (!resp.ok) {
-    throw new Error(`无法加载静态机场数据包 (${resp.status})`);
+    throw new Error(i18n.t('airports.error.loadFailed', { status: resp.status }));
   }
   const buf = await resp.arrayBuffer();
   const zip = await JSZip.loadAsync(buf);
@@ -181,7 +184,7 @@ async function buildClientIndex(): Promise<ClientAirportsIndex> {
   const tsvFile = zip.file('airports.tsv');
   const metaFile = zip.file('geo-meta.json');
   if (!tsvFile || !metaFile) {
-    throw new Error('静态机场数据包格式不完整');
+    throw new Error(i18n.t('airports.error.incomplete'));
   }
 
   const [tsvText, metaText] = await Promise.all([
@@ -234,6 +237,10 @@ async function buildClientIndex(): Promise<ClientAirportsIndex> {
       CN_PROVINCE_ZH[region] && regionEn && CN_PROVINCE_ZH[region] !== regionEn
         ? `${CN_PROVINCE_ZH[region]} (${regionEn.replace(/\s+Province|\s+Municipality|\s+Autonomous Region/gi, '')})`
         : regionZh;
+    const regionNameEn = regionEn.replace(
+      /\s+Province|\s+Municipality|\s+Autonomous Region/gi,
+      ''
+    );
 
     const searchBlob =
       `${icao} ${iata} ${name} ${municipality} ${countryNameZh} ${countryNameEn} ${regionZh} ${regionEn}`.toLowerCase();
@@ -252,6 +259,7 @@ async function buildClientIndex(): Promise<ClientAirportsIndex> {
       countryNameEn,
       region,
       regionName,
+      regionNameEn,
       municipality,
       searchBlob,
     });

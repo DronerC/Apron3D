@@ -1,9 +1,0 @@
-{
-  "compass": {
-    "ariaLabel": "停机位机头航向罗盘",
-    "gyroLocked": "陀螺仪已锁定",
-    "gyroLiveTracking": "陀螺仪实时追踪",
-    "manualHint": "拖动罗盘或手动微调",
-    "tiltReadout": "俯仰 {{pitch}}° / 横滚 {{roll}}°"
-  }
-}

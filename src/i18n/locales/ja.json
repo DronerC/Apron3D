@@ -1,1 +1,304 @@
-{}
+{
+  "airports": {
+    "dbTitle": "世界の空港データベース（民用航空・GA）",
+    "dbStats": "{{airports}} 空港 · {{countries}} 国/地域",
+    "unpackingIndex": "オフライン索引を展開中...",
+    "nearestTitle": "現在の GPS 位置に近い空港",
+    "distanceKm": "{{distance}} km 先",
+    "select": "選択",
+    "searchPlaceholder": "ICAO / IATA / 空港名 / 都市で検索（例: ZSPD、LAX、Tokyo、北京）",
+    "clearSearchAria": "検索をクリア",
+    "continentFilter": "1. 大陸",
+    "resetFilters": "すべての絞り込みを解除",
+    "allContinents": "すべての大陸",
+    "countryFilter": "2. 国 / 地域",
+    "allCountriesOption": "すべての国（{{total}} 件）",
+    "regionFilter": "3. 州 / 省 / 行政区",
+    "selectCountryFirst": "先に国を選択してください",
+    "noSubRegions": "下位区分なし",
+    "allRegionsOption": "すべての地域（{{total}} 件）",
+    "matchCount": "{{total}} 件が一致",
+    "loadingIndex": "ブラウザ内で世界 49,349 空港のオフライン索引を読み込み中...",
+    "noResults": "現在の絞り込み条件に一致する空港がありません。「GA を含むすべて」に切り替えるか、キーワードを消して再試行してください。",
+    "loadMore": "さらに読み込む（残り {{remaining}} 件）",
+    "size": {
+      "large": "大型国際",
+      "medium": "中規模空港",
+      "small": "小型 GA",
+      "seaplane": "水上機基地"
+    },
+    "filter": {
+      "major": "中・大型の民用",
+      "largeOnly": "大型国際のみ",
+      "all": "GA を含むすべて"
+    },
+    "loadFailed": "世界空港データバンドルを読み込めません。更新して再試行してください。",
+    "error": {
+      "loadFailed": "静的空港データバンドルを読み込めません（{{status}}）",
+      "incomplete": "静的空港データバンドルの形式が不完全です"
+    }
+  },
+  "app": {
+    "nav": {
+      "sensors": "リアルタイム計測",
+      "airports": "世界の空港",
+      "spec": "標識仕様",
+      "print": "積層プリント",
+      "export3mf": "3MF エクスポート"
+    },
+    "hero": {
+      "title": "ICAO 空港駐機スポット標識 3D スタジオ",
+      "subtitle": "スマホの GPS 座標とジャイロの方位を読み取り、黄地黒文字の駐機スポット標識と Bambu Studio 用マルチカラー積層 3MF をリアルタイム生成"
+    },
+    "viewMode": {
+      "solid": "3D ソリッド表示",
+      "exploded": "AMS レイヤー分解",
+      "blueprint": "2D 施工図"
+    },
+    "tabs": {
+      "sensors": "センサー",
+      "print": "寸法とレイヤー"
+    },
+    "mobileNav": {
+      "ariaLabel": "モバイルのメインナビゲーション",
+      "airports": "空港",
+      "spec": "仕様",
+      "layers": "レイヤー",
+      "export": "エクスポート"
+    },
+    "printMode": {
+      "reliefSummary": "レリーフ積層（汎用）",
+      "inlaySummary": "2色インレイ（PEI 裏返し）",
+      "relief": {
+        "title": "レリーフ積層（汎用）",
+        "desc": "文字が黄色ベースから浮き上がります。AMS の自動色替えでも、シングルノズルでの一時停止・フィラメント交換でも印刷できます"
+      },
+      "inlay": {
+        "title": "2色インレイ（AMS 専用）",
+        "desc": "文字を最上層に面一で埋め込みます。PEI プレートに裏返して置くと、平らなマット面になります"
+      }
+    },
+    "telemetry": {
+      "overallSize": "完成外形寸法",
+      "amsSlots": "AMS カラースロット",
+      "colorCount": "{{count}} 色構成",
+      "totalLayers": "総スライス層数（{{layerHeight}}mm）",
+      "layerCount": "{{count}} 層",
+      "pauseAtLayer": " · L{{layer}} で色替え",
+      "sameLayerInlay": " · 同一層インレイ",
+      "estimatedFilament": "PLA フィラメント目安"
+    },
+    "export": {
+      "bambuImport": "ワンクリックで Bambu Studio に取込",
+      "packaging": "3MF をパッケージ中...",
+      "download3mf": "積層 .3MF を直接ダウンロード"
+    },
+    "sensors": {
+      "start": "GPS とジャイロを開始",
+      "stop": "リアルタイム計測を停止",
+      "lock": "現在の値を固定",
+      "locked": "値を固定済み",
+      "gpsLabel": "GPS: ",
+      "gpsActive": "測位済み (±{{accuracy}} m)",
+      "gpsRequesting": "衛星を探索中...",
+      "gpsDenied": "権限が未許可",
+      "gpsIdle": "待機中 / 手動",
+      "gyroLabel": "ジャイロ: ",
+      "gyroAbsolute": "絶対磁方位",
+      "gyroRelative": "相対方位",
+      "gyroRequesting": "許可待ち",
+      "gyroManual": "手動コンパス"
+    },
+    "fields": {
+      "latitude": "緯度 Latitude (°)",
+      "longitude": "経度 Longitude (°)",
+      "heading": "機首方位 Heading (0–359°)",
+      "elevation": "標高 Elevation (m)",
+      "elevationPlaceholder": "任意"
+    },
+    "presets": {
+      "title": "よく使う空港駐機スポットのプリセット",
+      "browseAll": "世界 49,000+ の空港を見る →"
+    },
+    "spec": {
+      "standId": "駐機スポット番号 (Stand ID)",
+      "standIdPlaceholder": "例: 204 / A12",
+      "icao": "空港 ICAO コード",
+      "icaoPlaceholder": "例: ZSPD / ZBAA",
+      "subLabel": "スポット備考 / 翼幅クラス（英数字のみ、3D 刻印用）",
+      "subLabelPlaceholder": "例: CODE E / MAX B77W / GATE 24",
+      "layoutTitle": "ICAO 標識レイアウト規格",
+      "coordFormat": "座標形式",
+      "headingRef": "方位基準",
+      "declination": "現地の磁気偏角補正",
+      "colorScheme": "ICAO 配色と AMS フィラメント構成"
+    },
+    "layout": {
+      "standardSplit": "標準2分割",
+      "apronSquare": "エプロン座標スクエア",
+      "compactPlate": "コンパクト銘板"
+    },
+    "coordFormat": {
+      "ddm": "度分",
+      "dms": "度分秒",
+      "dd": "10進数"
+    },
+    "headingRef": {
+      "magnetic": "磁方位 (°M)",
+      "true": "真方位 (°T)"
+    },
+    "glyph": {
+      "borderFrame": "黒枠",
+      "aircraftGlyph": "機首シルエット",
+      "headingArrow": "方向矢印"
+    },
+    "print": {
+      "structureTitle": "マルチカラー印刷の構造",
+      "dimensionsTitle": "実寸とレイヤー高さ (mm)",
+      "width": "標識の幅 (X)",
+      "height": "標識の高さ (Y)",
+      "baseThickness": "ベース厚",
+      "inlayDepth": "インレイ深さ",
+      "legendHeight": "文字の凸高さ",
+      "cornerRadius": "角丸半径",
+      "layerHeight": "レイヤー高さ",
+      "mountingTitle": "取付穴の設計",
+      "layerListTitle": "3MF に内蔵された色レイヤー一覧",
+      "slotLabel": "スロット {{slot}} · {{name}}"
+    },
+    "mounting": {
+      "none": "穴なし平面",
+      "corners4": "四隅 M3 穴",
+      "sides2": "両側吊り穴",
+      "keychain": "片側ストラップ穴"
+    },
+    "guide": {
+      "step1Title": "01. 現地でスマホにより位置と方位を取得",
+      "step1Body": "スマホのブラウザで本站を開き、「GPS とジャイロを開始」をタップして、スマホを水平に持ち駐機スポットの機首停止方向へ向けます。測位精度が安定したら「現在の値を固定」をタップすると、リアルタイムの経緯度と磁方位が標識に反映されます。",
+      "step2Title": "02. ICAO 黄地黒文字を 3D モデリング",
+      "step2Body": "ICAO Annex 14 のスポット標識規格に準拠し、自己交差のない航空幾何フォントで水密 3D メッシュをリアルタイム生成。「レリーフ積層」と「AMS 裏返しインレイ」の2種類のマルチカラー構造に対応します。",
+      "step3Title": "03. ワンクリックで Bambu Studio に取込んで印刷",
+      "step3BodyBefore": "エクスポートした .3MF には色分けパーツ、",
+      "step3BodyAfter": " と AMS 色プリセットが内蔵されています。PC ではプロトコルでスライサーを直接起動でき、スマホからは QR コードで 3MF を PC に送ってそのまま印刷できます。"
+    },
+    "footer": {
+      "tagline": "Apron3D · ICAO 駐機スポット標識 & マルチカラー 3MF ジェネレーター"
+    }
+  },
+  "blueprint": {
+    "drawingTitle": "ICAO Annex 14 施工図",
+    "scaleLabel": "縮尺 1:1 (mm)",
+    "modeInlay": "2色インレイ",
+    "modeRelief": "レリーフ積層",
+    "drawingAria": "駐機スポット標識の 2D 施工図",
+    "layerSectionTitle": "Z軸マルチカラーレイヤー断面図（レイヤー高さ {{layerHeight}} mm）",
+    "totalLayersSummary": "合計 {{layers}} 層 · {{height}} mm",
+    "reliefLegendLayer": "AMS スロット {{slots}} 凸文字レイヤー",
+    "reliefBaseLayer": "AMS スロット 1 黄色ベース",
+    "inlayTopLayer": "上面インレイ層",
+    "inlaySameLayerLegend": "AMS 同一層マルチカラーインレイ",
+    "inlayBaseLayer": "ベース支持層",
+    "inlayBackplate": "AMS スロット 1 単色黄色バックプレート"
+  },
+  "compass": {
+    "ariaLabel": "駐機スポット機首方位コンパス",
+    "gyroLocked": "ジャイロ固定済み",
+    "gyroLiveTracking": "ジャイロでリアルタイム追従",
+    "manualHint": "コンパスをドラッグするか手動で微調整",
+    "tiltReadout": "ピッチ {{pitch}}° / ロール {{roll}}°"
+  },
+  "meta": {
+    "title": "Apron3D — 空港駐機スポット標識 3D & マルチカラー 3MF ジェネレーター",
+    "description": "スマホのジャイロ方位と GPS 座標から ICAO 空港駐機スポット標識（黄地黒文字）を 3D モデル化し、Bambu Studio 用マルチカラー 3MF をエクスポート。"
+  },
+  "languageSwitcher": {
+    "label": "言語を選択"
+  },
+  "export": {
+    "title": "Bambu Studio マルチカラー 3MF のエクスポートと印刷",
+    "subtitle": "ブラウザ内でローカル生成 · AMS フィラメント色、マルチボディのパーツ対応、レイヤー設定を内蔵済み",
+    "closeAriaLabel": "エクスポート画面を閉じる",
+    "loading": "マルチカラー 3MF メッシュと Bambu Studio AMS 設定をローカルでパッケージ中...",
+    "buildError": "3MF ファイルの生成中にエラーが発生しました。再試行してください。",
+    "inlayFlipTitle": "インレイモードでは自動で 180° 反転（PEI プレートに裏返して印刷）",
+    "inlayFlipHint": "推奨：文字と黄色ベースがテクスチャ付き PEI プレートに同時に密着し、作品の表面がマットで完全に平らになります。",
+    "launchBambu": "Bambu Studio を起動",
+    "downloadWithProtocol": "マルチカラー .3MF をダウンロード",
+    "download": "マルチカラー .3MF をダウンロード（ダブルクリックで Bambu Studio に取込）",
+    "protocolSent": "<protocol>bambustudio://</protocol> の起動コマンドを送信しました。スライサーが自動で起動しない場合は、<ext>.3MF</ext> をダウンロードしてダブルクリックするか、Bambu Studio にドラッグしてください。",
+    "downloadHint": "ダウンロード後、<ext>.3MF</ext> をダブルクリックするか Bambu Studio / OrcaSlicer にドラッグすると、色分けパーツと AMS スロットのフィラメント色が自動認識されます。",
+    "partCount": "{{parts}} 個の色分けパーツ",
+    "triangleCount": "{{triangles}} 三角形",
+    "amsManifestTitle": "AMS フィラメントスロットとレイヤー色替え表（レイヤー高さ {{layerHeight}} mm）",
+    "amsSlotLabel": "AMS スロット {{slot}} · {{name}}",
+    "layerRange": "{{start}}–{{end}} 層",
+    "pauseHint": "AMS 非搭載の単色プリンタ向けヒント：プレビューのスライダーを <target>第 {{layer}} 層 (Z = {{z}} mm)</target> まで動かして右クリックし、「印刷の一時停止 (M600)」を追加すると、黒フィラメントに手動で交換して2色印刷できます。",
+    "qrTitle": "スマホで現地取得 → PC でエクスポート（完全静的・期限なし）",
+    "qrDesc": "標識の経緯度・方位・寸法はこのリンクにエンコードされています。スマホで取得後、PC でこのリンクを開くか QR コードを読み取れば、同じマルチカラー 3MF をそのままダウンロードできます。",
+    "qrAlt": "スマホから PC への標識設定同期用 QR コード",
+    "copied": "コピーしました",
+    "copyLink": "リンクをコピー",
+    "stlFallbackPrompt": "汎用の単一ファイルメッシュが必要ですか？",
+    "downloadStl": "結合 Binary STL をダウンロード"
+  },
+  "presets": {
+    "zspd": "上海浦東 T2",
+    "zbaa": "北京首都 T3",
+    "vhhh": "香港チェクラップコク",
+    "zggg": "広州白雲 T2",
+    "rjtt": "東京羽田 T3"
+  },
+  "schemes": {
+    "icaoYellowBlack": {
+      "label": "ICAO 標準 黄地黒文字",
+      "subtitle": "Annex 14 航空イエロー + マットチャコール（2色 AMS）"
+    },
+    "amberCarbon": {
+      "label": "エプロンアンバー / カーボンブラック",
+      "subtitle": "高コントラストのエンジニアリングウォームイエロー + マットブラック（2色 AMS）"
+    },
+    "icaoTricolor": {
+      "label": "3色ヘディング強調",
+      "subtitle": "航空イエローベース + 黒文字 + 安全赤の方位マーク（3色 AMS）"
+    },
+    "filament": {
+      "aviationYellow": "航空警告イエロー",
+      "matteCharcoal": "マットチャコール",
+      "engineeringAmber": "エンジニアリングアンバー",
+      "carbonMatteBlack": "カーボン マットブラック",
+      "aviationSafetyRed": "航空安全レッド"
+    },
+    "layers": {
+      "aviationYellowInlay": "航空警告イエロー（本体+インレイ下層）",
+      "engineeringAmberInlay": "エンジニアリングアンバー（本体+インレイ下層）",
+      "matteCharcoalInlay": "マットチャコール（上面インレイ）",
+      "carbonMatteBlackInlay": "カーボン マットブラック（上面インレイ）",
+      "aviationSafetyRedInlay": "航空安全レッド（方位インレイ）"
+    }
+  },
+  "sensors": {
+    "gpsUnsupported": "このブラウザは GPS 測位 API に対応していません。座標を手動入力するか、空港プリセットを選択してください。",
+    "gpsFailed": "GPS 測位信号を取得できません。",
+    "gpsPermissionDenied": "位置情報の権限が拒否されました。スマホのブラウザ設定で位置情報へのアクセスを許可してください。",
+    "gpsPositionUnavailable": "測位サービスが一時的に利用できません。屋外の開けた場所へ移動するか、座標を手動入力してください。",
+    "gpsTimeout": "GPS の衛星探索がタイムアウトしました。再試行するか、経緯度を手動入力してください。",
+    "gyroUnsupported": "この端末はジャイロ / 電子コンパスセンサーに対応していません。",
+    "gyroPermissionDenied": "iOS のモーションと方位の権限が拒否されました。Safari の設定でアクセスを許可してください。",
+    "gyroHttpsRequired": "HTTPS でのアクセスが必要です。また、ボタンをタップして iOS のジャイロ権限を許可してください。",
+    "gyroNoData": "ジャイロのデータが検出されません（デスクトップにハードウェアコンパスがない場合は、下のコンパスをドラッグするか方位角を入力してください）。"
+  },
+  "viewport": {
+    "webglUnsupported": "このブラウザは WebGL 3D レンダリングに対応していません。「2D 施工図」に切り替えると正確な図面で確認できます。",
+    "webglContextLost": "WebGL コンテキストが中断されました。復帰を待つか、2D 図面に切り替えてください。",
+    "expandControls": "ビュー操作を展開",
+    "collapseControls": "操作バーを折りたたむ",
+    "presetIso": "アイソメ",
+    "presetTop": "真上",
+    "presetSide": "側面断面",
+    "buildPlateToggleTitle": "Bambu PEI ビルドプレート表示の切替",
+    "buildPlateLabel": "PEI プレート",
+    "layerSplitLabel": "色レイヤー",
+    "layerSplitAria": "AMS マルチカラーレイヤーの分解プレビュー",
+    "resetLayerSplit": "レイヤーをリセット"
+  }
+}

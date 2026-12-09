@@ -1,9 +1,0 @@
-{
-  "meta": {
-    "title": "Apron3D — Airport Stand Sign 3D & Multi-Color 3MF Generator",
-    "description": "Generate ICAO airport stand signs (yellow background, black legend) in 3D from your phone's gyroscope heading and GPS coordinates, and export multi-color 3MF files for Bambu Studio."
-  },
-  "languageSwitcher": {
-    "label": "Select language"
-  }
-}

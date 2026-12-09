@@ -1,9 +1,0 @@
-{
-  "compass": {
-    "ariaLabel": "Stand nose heading compass",
-    "gyroLocked": "Gyroscope locked",
-    "gyroLiveTracking": "Gyroscope live tracking",
-    "manualHint": "Drag the compass or fine-tune manually",
-    "tiltReadout": "Pitch {{pitch}}° / Roll {{roll}}°"
-  }
-}

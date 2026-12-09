@@ -1,1 +1,304 @@
-{}
+{
+  "airports": {
+    "dbTitle": "全球民航与通航机场库",
+    "dbStats": "{{airports}} 座机场 · {{countries}} 国家/地区",
+    "unpackingIndex": "正在解压离线索引...",
+    "nearestTitle": "距当前 GPS 最近的机场",
+    "distanceKm": "距离 {{distance}} km",
+    "select": "选用",
+    "searchPlaceholder": "搜索 ICAO / IATA / 机场名 / 城市（如 ZSPD、LAX、Tokyo、北京）",
+    "clearSearchAria": "清除搜索",
+    "continentFilter": "1. 大洲筛选",
+    "resetFilters": "重置全部筛选",
+    "allContinents": "全部大洲",
+    "countryFilter": "2. 国家 / 地区",
+    "allCountriesOption": "全部国家 ({{total}} 个)",
+    "regionFilter": "3. 省 / 州 / 行政区",
+    "selectCountryFirst": "请先选择国家",
+    "noSubRegions": "无下级分区",
+    "allRegionsOption": "全部地区 ({{total}} 个)",
+    "matchCount": "匹配 {{total}} 座",
+    "loadingIndex": "正在浏览器本地载入全球 49,349 座机场离线索引...",
+    "noResults": "当前筛选条件下未找到机场，可切换为「全部含通航」或清空关键词重试。",
+    "loadMore": "加载更多（剩余 {{remaining}} 座）",
+    "size": {
+      "large": "大型国际",
+      "medium": "中型机场",
+      "small": "小型通航",
+      "seaplane": "水上机场"
+    },
+    "filter": {
+      "major": "中大型民航",
+      "largeOnly": "仅大型国际",
+      "all": "全部含通航"
+    },
+    "loadFailed": "无法加载全球机场静态数据包，请刷新重试。",
+    "error": {
+      "loadFailed": "无法加载静态机场数据包 ({{status}})",
+      "incomplete": "静态机场数据包格式不完整"
+    }
+  },
+  "app": {
+    "nav": {
+      "sensors": "实时传感",
+      "airports": "全球机场",
+      "spec": "标牌规范",
+      "print": "分层打印",
+      "export3mf": "导出 3MF"
+    },
+    "hero": {
+      "title": "ICAO 机场停机位标牌 3D 工坊",
+      "subtitle": "读取手机 GPS 坐标与陀螺仪航向，实时生成黄底黑字停机位标牌与 Bambu Studio 多色分层 3MF"
+    },
+    "viewMode": {
+      "solid": "3D 实体预览",
+      "exploded": "AMS 分层拆解",
+      "blueprint": "2D 施工蓝图"
+    },
+    "tabs": {
+      "sensors": "传感器",
+      "print": "尺寸分层"
+    },
+    "mobileNav": {
+      "ariaLabel": "移动端主导航",
+      "airports": "机场库",
+      "spec": "规范",
+      "layers": "分层",
+      "export": "导出"
+    },
+    "printMode": {
+      "reliefSummary": "浮雕分层 (通用)",
+      "inlaySummary": "平嵌双色 (PEI 朝下)",
+      "relief": {
+        "title": "浮雕分层（通用）",
+        "desc": "文字凸起于黄底，AMS 自动换色或单头暂停换料均可打印"
+      },
+      "inlay": {
+        "title": "平嵌双色（AMS 专用）",
+        "desc": "文字平嵌于顶层，正面朝下贴 PEI 板可获平整磨砂表面"
+      }
+    },
+    "telemetry": {
+      "overallSize": "成品外形尺寸",
+      "amsSlots": "AMS 多色槽位",
+      "colorCount": "{{count}} 色配置",
+      "totalLayers": "总切片层数 ({{layerHeight}}mm)",
+      "layerCount": "{{count}} 层",
+      "pauseAtLayer": " · L{{layer}} 换色",
+      "sameLayerInlay": " · 同层平嵌",
+      "estimatedFilament": "预计 PLA 耗材"
+    },
+    "export": {
+      "bambuImport": "一键导入 Bambu Studio 多色打印",
+      "packaging": "正在打包 3MF...",
+      "download3mf": "直接下载分层 .3MF 文件"
+    },
+    "sensors": {
+      "start": "开启 GPS 与陀螺仪",
+      "stop": "停止实时传感",
+      "lock": "锁定当前读数",
+      "locked": "已锁定读数",
+      "gpsLabel": "GPS：",
+      "gpsActive": "已定位 (±{{accuracy}}m)",
+      "gpsRequesting": "正在搜星...",
+      "gpsDenied": "权限未开启",
+      "gpsIdle": "待启动 / 手动",
+      "gyroLabel": "陀螺仪：",
+      "gyroAbsolute": "绝对磁航向",
+      "gyroRelative": "相对航向",
+      "gyroRequesting": "等待授权",
+      "gyroManual": "手动罗盘"
+    },
+    "fields": {
+      "latitude": "纬度 Latitude (°)",
+      "longitude": "经度 Longitude (°)",
+      "heading": "机头朝向 Heading (0–359°)",
+      "elevation": "标高 Elevation (m)",
+      "elevationPlaceholder": "选填"
+    },
+    "presets": {
+      "title": "常用机场停机位模板",
+      "browseAll": "浏览全球 49,000+ 机场 →"
+    },
+    "spec": {
+      "standId": "停机位编号 (Stand ID)",
+      "standIdPlaceholder": "如 204 / A12",
+      "icao": "机场四字码 (ICAO)",
+      "icaoPlaceholder": "如 ZSPD / ZBAA",
+      "subLabel": "机位备注 / 翼展等级 (英文与数字，用于 3D 雕刻)",
+      "subLabelPlaceholder": "如 CODE E / MAX B77W / GATE 24",
+      "layoutTitle": "ICAO 标牌版式规范",
+      "coordFormat": "经纬度格式",
+      "headingRef": "航向基准",
+      "declination": "本地磁偏角修正",
+      "colorScheme": "ICAO 配色与 AMS 耗材方案"
+    },
+    "layout": {
+      "standardSplit": "标准双栏牌",
+      "apronSquare": "机坪坐标方牌",
+      "compactPlate": "精简铭牌"
+    },
+    "coordFormat": {
+      "ddm": "度分",
+      "dms": "度分秒",
+      "dd": "十进制"
+    },
+    "headingRef": {
+      "magnetic": "磁航向 (°M)",
+      "true": "真航向 (°T)"
+    },
+    "glyph": {
+      "borderFrame": "黑色边框",
+      "aircraftGlyph": "机头轮廓",
+      "headingArrow": "方向箭头"
+    },
+    "print": {
+      "structureTitle": "多色打印工艺结构",
+      "dimensionsTitle": "物理尺寸与层厚参数 (mm)",
+      "width": "标牌宽度 (X)",
+      "height": "标牌高度 (Y)",
+      "baseThickness": "底板厚度",
+      "inlayDepth": "平嵌深度",
+      "legendHeight": "字体凸起高度",
+      "cornerRadius": "外框圆角",
+      "layerHeight": "切片层高",
+      "mountingTitle": "安装孔位设计",
+      "layerListTitle": "3MF 内置颜色分层清单",
+      "slotLabel": "槽位 {{slot}} · {{name}}"
+    },
+    "mounting": {
+      "none": "无孔平面",
+      "corners4": "四角 M3 孔",
+      "sides2": "两侧挂孔",
+      "keychain": "单侧挂绳孔"
+    },
+    "guide": {
+      "step1Title": "01. 手机现场采集定位与航向",
+      "step1Body": "用手机浏览器打开本站，点击「开启 GPS 与陀螺仪」并平持手机对准停机位机头停泊方向。待定位精度稳定后点击「锁定当前读数」，即可把实时经纬度与磁航向固化到标牌。",
+      "step2Title": "02. ICAO 黄底黑字实体建模",
+      "step2Body": "参照国际民航组织 Annex 14 机位标识规范，采用无自交航空几何字库实时生成水密 3D 网格，支持「浮雕分层」与「AMS 正面朝下平嵌」两种多色结构。",
+      "step3Title": "03. 一键导入 Bambu Studio 打印",
+      "step3BodyBefore": "导出的 .3MF 文件内置分色部件、",
+      "step3BodyAfter": " 与 AMS 颜色预设。电脑端可直接协议唤起切片，手机端支持扫码将 3MF 传至电脑立即打印。"
+    },
+    "footer": {
+      "tagline": "Apron3D · ICAO 停机位标牌与多色 3MF 生成器"
+    }
+  },
+  "blueprint": {
+    "drawingTitle": "ICAO ANNEX 14 工程施工图",
+    "scaleLabel": "比例 1:1 (mm)",
+    "modeInlay": "平嵌双色",
+    "modeRelief": "浮雕分层",
+    "drawingAria": "停机位标牌 2D 工程图纸",
+    "layerSectionTitle": "Z 轴多色分层剖面示意图（层高 {{layerHeight}} mm）",
+    "totalLayersSummary": "总计 {{layers}} 层 · {{height}} mm",
+    "reliefLegendLayer": "AMS 槽位 {{slots}} 浮雕字层",
+    "reliefBaseLayer": "AMS 槽位 1 黄底基座",
+    "inlayTopLayer": "顶面平嵌层",
+    "inlaySameLayerLegend": "AMS 同层多色平嵌",
+    "inlayBaseLayer": "底板支撑层",
+    "inlayBackplate": "AMS 槽位 1 纯黄背板"
+  },
+  "compass": {
+    "ariaLabel": "停机位机头航向罗盘",
+    "gyroLocked": "陀螺仪已锁定",
+    "gyroLiveTracking": "陀螺仪实时追踪",
+    "manualHint": "拖动罗盘或手动微调",
+    "tiltReadout": "俯仰 {{pitch}}° / 横滚 {{roll}}°"
+  },
+  "meta": {
+    "title": "Apron3D — 机场停机位标牌 3D 与多色 3MF 生成器",
+    "description": "基于手机陀螺仪与GPS坐标的ICAO机场停机位标牌（黄底黑字）3D建模与Bambu Studio多色3MF一键打印工具。"
+  },
+  "languageSwitcher": {
+    "label": "选择语言"
+  },
+  "export": {
+    "title": "Bambu Studio 多色 3MF 导出与打印",
+    "subtitle": "浏览器本地生成 · 已内置 AMS 耗材颜色、多体部件映射与分层参数",
+    "closeAriaLabel": "关闭导出窗口",
+    "loading": "正在本地封装多色 3MF 网格与 Bambu Studio AMS 配置文件...",
+    "buildError": "生成 3MF 文件时出错，请重试。",
+    "inlayFlipTitle": "平嵌模式自动翻转 180°（正面朝下贴 PEI 板打印）",
+    "inlayFlipHint": "推荐开启：文字与黄底同步贴合纹理 PEI 板，成品正面获得磨砂质感且完全平整。",
+    "launchBambu": "一键唤起 Bambu Studio",
+    "downloadWithProtocol": "下载多色 .3MF 文件",
+    "download": "下载多色 .3MF（双击直接导入 Bambu Studio）",
+    "protocolSent": "已发送 <protocol>bambustudio://</protocol> 打开指令。若电脑未自动弹出切片软件，请点击下载 <ext>.3MF</ext> 后直接双击或拖入 Bambu Studio。",
+    "downloadHint": "下载完成后直接双击 <ext>.3MF</ext> 或拖入 Bambu Studio / OrcaSlicer，软件会自动识别分色部件与 AMS 槽位耗材颜色。",
+    "partCount": "{{parts}} 个分色部件",
+    "triangleCount": "{{triangles}} 三角面",
+    "amsManifestTitle": "AMS 耗材槽位与分层换料表（层高 {{layerHeight}} mm）",
+    "amsSlotLabel": "AMS 槽位 {{slot}} · {{name}}",
+    "layerRange": "第 {{start}}–{{end}} 层",
+    "pauseHint": "无 AMS 单色打印机提示：在切片预览滑块拖动至 <target>第 {{layer}} 层 (Z = {{z}} mm)</target> 右键添加「暂停打印 (M600)」手动换黑色料丝即可双色打印。",
+    "qrTitle": "手机现场采集 → 电脑端同步导出（纯静态无过期）",
+    "qrDesc": "标牌经纬度、航向与尺寸参数已编码进链接。手机采集完后，在电脑打开此链接或扫码即可直接下载同一份多色 3MF。",
+    "qrAlt": "手机传电脑标牌配置同步二维码",
+    "copied": "已复制",
+    "copyLink": "复制链接",
+    "stlFallbackPrompt": "需要通用单文件网格？",
+    "downloadStl": "下载合并 Binary STL"
+  },
+  "presets": {
+    "zspd": "上海浦东 T2",
+    "zbaa": "北京首都 T3",
+    "vhhh": "香港赤鱲角",
+    "zggg": "广州白云 T2",
+    "rjtt": "东京羽田 T3"
+  },
+  "schemes": {
+    "icaoYellowBlack": {
+      "label": "ICAO 标准黄底黑字",
+      "subtitle": "Annex 14 航空黄 + 哑光炭黑（2色 AMS）"
+    },
+    "amberCarbon": {
+      "label": "机坪琥珀黄 / 碳纤黑",
+      "subtitle": "高对比工程暖黄 + 哑光黑（2色 AMS）"
+    },
+    "icaoTricolor": {
+      "label": "三色航向高亮版",
+      "subtitle": "航空黄底 + 黑字 + 安全红航向标识（3色 AMS）"
+    },
+    "filament": {
+      "aviationYellow": "航空警示黄",
+      "matteCharcoal": "哑光炭黑",
+      "engineeringAmber": "工程琥珀黄",
+      "carbonMatteBlack": "碳纤哑黑",
+      "aviationSafetyRed": "航空安全红"
+    },
+    "layers": {
+      "aviationYellowInlay": "航空警示黄（主体+平嵌底）",
+      "engineeringAmberInlay": "工程琥珀黄（主体+平嵌底）",
+      "matteCharcoalInlay": "哑光炭黑（顶面平嵌）",
+      "carbonMatteBlackInlay": "碳纤哑黑（顶面平嵌）",
+      "aviationSafetyRedInlay": "航空安全红（航向平嵌）"
+    }
+  },
+  "sensors": {
+    "gpsUnsupported": "当前浏览器不支持 GPS 定位接口，请手动输入坐标或选用机场模板。",
+    "gpsFailed": "无法获取 GPS 定位信号。",
+    "gpsPermissionDenied": "定位权限被拒绝，请在手机浏览器设置中允许访问位置信息。",
+    "gpsPositionUnavailable": "定位服务暂时不可用，请移至室外开阔处或手动输入坐标。",
+    "gpsTimeout": "GPS 搜星超时，可继续重试或直接手动输入经纬度。",
+    "gyroUnsupported": "当前设备不支持陀螺仪 / 电子罗盘传感器。",
+    "gyroPermissionDenied": "iOS 运动与方向权限被拒绝，请在 Safari 设置中允许访问。",
+    "gyroHttpsRequired": "需通过 HTTPS 访问并点击按钮授权 iOS 陀螺仪权限。",
+    "gyroNoData": "未检测到陀螺仪数据（桌面端无硬件罗盘时，可直接拖动下方罗盘或输入航向角）。"
+  },
+  "viewport": {
+    "webglUnsupported": "当前浏览器暂不支持 WebGL 3D 渲染，可切换至「2D 施工蓝图」查看精准图纸。",
+    "webglContextLost": "WebGL 上下文已暂停，正在等待恢复或可切换至 2D 图纸。",
+    "expandControls": "展开视图控制",
+    "collapseControls": "收起控制栏",
+    "presetIso": "等轴测",
+    "presetTop": "正俯视",
+    "presetSide": "侧剖面",
+    "buildPlateToggleTitle": "切换 Bambu PEI 打印热床显示",
+    "buildPlateLabel": "PEI 热床",
+    "layerSplitLabel": "颜色分层",
+    "layerSplitAria": "AMS 多色分层炸裂预览",
+    "resetLayerSplit": "复位分层"
+  }
+}

@@ -1,1 +1,304 @@
-{}
+{
+  "airports": {
+    "dbTitle": "전 세계 민항 및 일반 항공 공항 데이터베이스",
+    "dbStats": "{{airports}}개 공항 · {{countries}}개 국가/지역",
+    "unpackingIndex": "오프라인 인덱스 압축 해제 중...",
+    "nearestTitle": "현재 GPS 위치에서 가장 가까운 공항",
+    "distanceKm": "{{distance}} km 거리",
+    "select": "선택",
+    "searchPlaceholder": "ICAO / IATA / 공항명 / 도시 검색 (예: ZSPD, LAX, Tokyo, Beijing)",
+    "clearSearchAria": "검색어 지우기",
+    "continentFilter": "1. 대륙",
+    "resetFilters": "필터 전체 초기화",
+    "allContinents": "전체 대륙",
+    "countryFilter": "2. 국가 / 지역",
+    "allCountriesOption": "전체 국가 ({{total}})",
+    "regionFilter": "3. 도 / 주 / 행정구",
+    "selectCountryFirst": "먼저 국가를 선택하세요",
+    "noSubRegions": "하위 지역 없음",
+    "allRegionsOption": "전체 지역 ({{total}})",
+    "matchCount": "{{total}}개 일치",
+    "loadingIndex": "브라우저에서 전 세계 49,349개 공항 오프라인 인덱스를 불러오는 중...",
+    "noResults": "현재 필터 조건에 맞는 공항이 없습니다. \"전체(일반 항공 포함)\"로 전환하거나 검색어를 지우고 다시 시도하세요.",
+    "loadMore": "더 불러오기 (남은 {{remaining}}개)",
+    "size": {
+      "large": "대형 국제공항",
+      "medium": "중형 공항",
+      "small": "소형 일반 항공",
+      "seaplane": "수상 비행장"
+    },
+    "filter": {
+      "major": "중·대형 민항",
+      "largeOnly": "대형 국제공항만",
+      "all": "전체(일반 항공 포함)"
+    },
+    "loadFailed": "전 세계 공항 데이터 패키지를 불러올 수 없습니다. 새로고침 후 다시 시도하세요.",
+    "error": {
+      "loadFailed": "정적 공항 데이터 패키지를 불러올 수 없습니다 ({{status}})",
+      "incomplete": "정적 공항 데이터 패키지가 불완전합니다"
+    }
+  },
+  "app": {
+    "nav": {
+      "sensors": "실시간 센서",
+      "airports": "전 세계 공항",
+      "spec": "표지판 규격",
+      "print": "레이어 프린팅",
+      "export3mf": "3MF 내보내기"
+    },
+    "hero": {
+      "title": "ICAO 공항 스탠드 표지판 3D 스튜디오",
+      "subtitle": "휴대폰 GPS 좌표와 자이로 방위를 읽어 노란 바탕에 검은 글자 스탠드 표지판과 Bambu Studio 다색 레이어 3MF를 실시간으로 생성"
+    },
+    "viewMode": {
+      "solid": "3D 솔리드 미리보기",
+      "exploded": "AMS 레이어 분해",
+      "blueprint": "2D 시공도"
+    },
+    "tabs": {
+      "sensors": "센서",
+      "print": "크기 및 레이어"
+    },
+    "mobileNav": {
+      "ariaLabel": "모바일 주 탐색",
+      "airports": "공항",
+      "spec": "규격",
+      "layers": "레이어",
+      "export": "내보내기"
+    },
+    "printMode": {
+      "reliefSummary": "돌출 레이어 (범용)",
+      "inlaySummary": "인레이 2색 (PEI 앞면 밀착)",
+      "relief": {
+        "title": "돌출 레이어 (범용)",
+        "desc": "글자가 노란 바탕 위로 돌출됩니다. AMS 자동 색상 교체로도, 단일 노즐 일시정지 후 필라멘트 교체로도 출력할 수 있습니다"
+      },
+      "inlay": {
+        "title": "인레이 2색 (AMS 전용)",
+        "desc": "글자를 최상단 레이어에 평평하게 인레이합니다. 앞면을 PEI 판에 붙여 출력하면 평평한 무광 표면이 됩니다"
+      }
+    },
+    "telemetry": {
+      "overallSize": "완성 크기",
+      "amsSlots": "AMS 색상 슬롯",
+      "colorCount": "{{count}}색 구성",
+      "totalLayers": "총 슬라이스 레이어 ({{layerHeight}}mm)",
+      "layerCount": "{{count}} 레이어",
+      "pauseAtLayer": " · L{{layer}} 색상 교체",
+      "sameLayerInlay": " · 동일 레이어 인레이",
+      "estimatedFilament": "예상 PLA 필라멘트"
+    },
+    "export": {
+      "bambuImport": "Bambu Studio로 원클릭 가져오기",
+      "packaging": "3MF 패키징 중...",
+      "download3mf": "레이어 .3MF 파일 다운로드"
+    },
+    "sensors": {
+      "start": "GPS 및 자이로 시작",
+      "stop": "실시간 센서 중지",
+      "lock": "현재 값 고정",
+      "locked": "값 고정됨",
+      "gpsLabel": "GPS: ",
+      "gpsActive": "위치 확보 (±{{accuracy}}m)",
+      "gpsRequesting": "위성 신호 수신 중...",
+      "gpsDenied": "권한 없음",
+      "gpsIdle": "대기 중 / 수동",
+      "gyroLabel": "자이로: ",
+      "gyroAbsolute": "절대 자기 방위",
+      "gyroRelative": "상대 방위",
+      "gyroRequesting": "권한 대기 중",
+      "gyroManual": "수동 나침반"
+    },
+    "fields": {
+      "latitude": "위도 (°)",
+      "longitude": "경도 (°)",
+      "heading": "기수 방위 (0–359°)",
+      "elevation": "고도 (m)",
+      "elevationPlaceholder": "선택 사항"
+    },
+    "presets": {
+      "title": "자주 쓰는 공항 스탠드 프리셋",
+      "browseAll": "전 세계 49,000+ 공항 둘러보기 →"
+    },
+    "spec": {
+      "standId": "스탠드 번호 (Stand ID)",
+      "standIdPlaceholder": "예: 204 / A12",
+      "icao": "공항 ICAO 코드",
+      "icaoPlaceholder": "예: ZSPD / ZBAA",
+      "subLabel": "스탠드 비고 / 날개폭 등급 (영문·숫자만, 3D 각인용)",
+      "subLabelPlaceholder": "예: CODE E / MAX B77W / GATE 24",
+      "layoutTitle": "ICAO 표지판 레이아웃 표준",
+      "coordFormat": "좌표 형식",
+      "headingRef": "방위 기준",
+      "declination": "현지 자기 편각 보정",
+      "colorScheme": "ICAO 색상 및 AMS 필라멘트 구성"
+    },
+    "layout": {
+      "standardSplit": "표준 2단 표지판",
+      "apronSquare": "주기장 좌표 사각 표지판",
+      "compactPlate": "간소형 명판"
+    },
+    "coordFormat": {
+      "ddm": "도/분",
+      "dms": "도/분/초",
+      "dd": "십진수"
+    },
+    "headingRef": {
+      "magnetic": "자기 방위 (°M)",
+      "true": "진 방위 (°T)"
+    },
+    "glyph": {
+      "borderFrame": "검은 테두리",
+      "aircraftGlyph": "기수 윤곽",
+      "headingArrow": "방향 화살표"
+    },
+    "print": {
+      "structureTitle": "다색 프린팅 구조",
+      "dimensionsTitle": "크기 및 레이어 높이 (mm)",
+      "width": "표지판 너비 (X)",
+      "height": "표지판 높이 (Y)",
+      "baseThickness": "바닥판 두께",
+      "inlayDepth": "인레이 깊이",
+      "legendHeight": "글자 돌출 높이",
+      "cornerRadius": "모서리 반경",
+      "layerHeight": "레이어 높이",
+      "mountingTitle": "장착 구멍",
+      "layerListTitle": "3MF에 포함된 색상 레이어 목록",
+      "slotLabel": "슬롯 {{slot}} · {{name}}"
+    },
+    "mounting": {
+      "none": "구멍 없음",
+      "corners4": "모서리 M3 구멍 4개",
+      "sides2": "양쪽 걸이 구멍 2개",
+      "keychain": "한쪽 스트랩 구멍"
+    },
+    "guide": {
+      "step1Title": "01. 현장에서 휴대폰으로 위치와 방위 수집",
+      "step1Body": "휴대폰 브라우저로 이 사이트를 열고 \"GPS 및 자이로 시작\"을 누른 뒤, 휴대폰을 평평하게 잡고 스탠드의 기수 정박 방향을 가리키세요. 위치 정확도가 안정되면 \"현재 값 고정\"을 눌러 실시간 좌표와 자기 방위를 표지판에 확정합니다.",
+      "step2Title": "02. ICAO 노랑/검정 표지판 3D 모델링",
+      "step2Body": "ICAO Annex 14 스탠드 표식 표준을 기반으로, 자체 교차가 없는 항공 기하학 글꼴을 사용해 수밀 3D 메시를 실시간으로 생성하며, \"돌출 레이어\"와 \"AMS 앞면 밀착 인레이\" 두 가지 다색 구조를 지원합니다.",
+      "step3Title": "03. Bambu Studio로 가져와 출력",
+      "step3BodyBefore": "내보낸 .3MF 파일에는 색상별 부품, ",
+      "step3BodyAfter": " 및 AMS 색상 프리셋이 포함됩니다. 컴퓨터에서는 프로토콜로 슬라이서를 바로 실행할 수 있고, 휴대폰에서는 QR 코드를 스캔해 3MF를 컴퓨터로 보내 즉시 출력할 수 있습니다."
+    },
+    "footer": {
+      "tagline": "Apron3D · ICAO 스탠드 표지판 및 다색 3MF 생성기"
+    }
+  },
+  "blueprint": {
+    "drawingTitle": "ICAO Annex 14 엔지니어링 도면",
+    "scaleLabel": "축척 1:1 (mm)",
+    "modeInlay": "인레이 2색",
+    "modeRelief": "돌출 레이어",
+    "drawingAria": "스탠드 표지판 2D 엔지니어링 도면",
+    "layerSectionTitle": "Z축 다색 레이어 단면도 (레이어 높이 {{layerHeight}} mm)",
+    "totalLayersSummary": "총 {{layers}} 레이어 · {{height}} mm",
+    "reliefLegendLayer": "AMS 슬롯 {{slots}} 돌출 글자 레이어",
+    "reliefBaseLayer": "AMS 슬롯 1 노란 바탕",
+    "inlayTopLayer": "상단 인레이 레이어",
+    "inlaySameLayerLegend": "AMS 동일 레이어 다색 인레이",
+    "inlayBaseLayer": "바닥 지지 레이어",
+    "inlayBackplate": "AMS 슬롯 1 단색 노랑 뒷판"
+  },
+  "compass": {
+    "ariaLabel": "스탠드 기수 방위 나침반",
+    "gyroLocked": "자이로 고정됨",
+    "gyroLiveTracking": "자이로 실시간 추적",
+    "manualHint": "나침반을 드래그하거나 수동으로 미세 조정",
+    "tiltReadout": "피치 {{pitch}}° / 롤 {{roll}}°"
+  },
+  "meta": {
+    "title": "Apron3D — 공항 스탠드 표지판 3D 및 다색 3MF 생성기",
+    "description": "휴대폰 자이로 방위와 GPS 좌표로 ICAO 공항 스탠드 표지판(노란 바탕, 검은 글자)을 3D 모델링하고 Bambu Studio용 다색 3MF로 바로 출력하는 도구입니다."
+  },
+  "languageSwitcher": {
+    "label": "언어 선택"
+  },
+  "export": {
+    "title": "Bambu Studio 다색 3MF 내보내기 및 프린팅",
+    "subtitle": "브라우저에서 로컬 생성 · AMS 필라멘트 색상, 다중 바디 부품 매핑, 레이어 파라미터 포함",
+    "closeAriaLabel": "내보내기 창 닫기",
+    "loading": "다색 3MF 메시와 Bambu Studio AMS 프로파일을 로컬에서 패키징하는 중...",
+    "buildError": "3MF 파일 생성에 실패했습니다. 다시 시도하세요.",
+    "inlayFlipTitle": "인레이 모드에서 자동으로 180° 뒤집기 (앞면을 PEI 판에 붙여 출력)",
+    "inlayFlipHint": "권장: 글자와 노란 바탕이 텍스처 PEI 판에 밀착되어 출력되므로 완성된 앞면이 무광 질감의 완벽히 평평한 표면이 됩니다.",
+    "launchBambu": "Bambu Studio 실행",
+    "downloadWithProtocol": "다색 .3MF 파일 다운로드",
+    "download": "다색 .3MF 다운로드 (더블클릭으로 Bambu Studio에 가져오기)",
+    "protocolSent": "<protocol>bambustudio://</protocol> 열기 명령을 전송했습니다. 슬라이서가 자동으로 실행되지 않으면 <ext>.3MF</ext> 파일을 내려받은 뒤 더블클릭하거나 Bambu Studio로 끌어다 놓으세요.",
+    "downloadHint": "다운로드가 끝나면 <ext>.3MF</ext> 파일을 더블클릭하거나 Bambu Studio / OrcaSlicer로 끌어다 놓으세요. 색상별 부품과 AMS 슬롯 필라멘트 색상을 자동으로 인식합니다.",
+    "partCount": "색상 부품 {{parts}}개",
+    "triangleCount": "삼각형 {{triangles}}개",
+    "amsManifestTitle": "AMS 필라멘트 슬롯 및 레이어별 색상 교체 일정 (레이어 높이 {{layerHeight}} mm)",
+    "amsSlotLabel": "AMS 슬롯 {{slot}} · {{name}}",
+    "layerRange": "{{start}}–{{end}} 레이어",
+    "pauseHint": "AMS가 없는 단색 프린터 팁: 슬라이스 미리보기 슬라이더를 <target>{{layer}}번째 레이어 (Z = {{z}} mm)</target>까지 옮긴 뒤 마우스 오른쪽 버튼으로 \"출력 일시정지 (M600)\"를 추가하면 검은 필라멘트로 수동 교체해 2색 출력할 수 있습니다.",
+    "qrTitle": "휴대폰으로 현장 수집 → 컴퓨터에서 내보내기 (완전 정적, 만료 없음)",
+    "qrDesc": "표지판의 좌표, 방위, 크기 파라미터가 이 링크에 인코딩되어 있습니다. 휴대폰에서 수집한 뒤 컴퓨터에서 링크를 열거나 QR 코드를 스캔하면 동일한 다색 3MF를 바로 내려받을 수 있습니다.",
+    "qrAlt": "휴대폰에서 컴퓨터로 표지판 설정을 동기화하는 QR 코드",
+    "copied": "복사됨",
+    "copyLink": "링크 복사",
+    "stlFallbackPrompt": "범용 단일 파일 메시가 필요하신가요?",
+    "downloadStl": "병합된 Binary STL 다운로드"
+  },
+  "presets": {
+    "zspd": "상하이 푸둥 T2",
+    "zbaa": "베이징 서우두 T3",
+    "vhhh": "홍콩 체크랍콕",
+    "zggg": "광저우 바이윈 T2",
+    "rjtt": "도쿄 하네다 T3"
+  },
+  "schemes": {
+    "icaoYellowBlack": {
+      "label": "ICAO 표준 노랑 / 검정",
+      "subtitle": "Annex 14 항공 노랑 + 무광 차콜 (2색 AMS)"
+    },
+    "amberCarbon": {
+      "label": "주기장 앰버 / 카본 블랙",
+      "subtitle": "고대비 엔지니어링 웜 옐로 + 무광 블랙 (2색 AMS)"
+    },
+    "icaoTricolor": {
+      "label": "3색 방위 강조판",
+      "subtitle": "항공 노랑 바탕 + 검은 글자 + 안전 레드 방위 표시 (3색 AMS)"
+    },
+    "filament": {
+      "aviationYellow": "항공 경고 노랑",
+      "matteCharcoal": "무광 차콜",
+      "engineeringAmber": "엔지니어링 앰버",
+      "carbonMatteBlack": "카본 무광 블랙",
+      "aviationSafetyRed": "항공 안전 레드"
+    },
+    "layers": {
+      "aviationYellowInlay": "항공 경고 노랑 (본체 + 인레이 바탕)",
+      "engineeringAmberInlay": "엔지니어링 앰버 (본체 + 인레이 바탕)",
+      "matteCharcoalInlay": "무광 차콜 (상단 인레이)",
+      "carbonMatteBlackInlay": "카본 무광 블랙 (상단 인레이)",
+      "aviationSafetyRedInlay": "항공 안전 레드 (방위 인레이)"
+    }
+  },
+  "sensors": {
+    "gpsUnsupported": "이 브라우저는 GPS 위치 API를 지원하지 않습니다. 좌표를 직접 입력하거나 공항 프리셋을 선택하세요.",
+    "gpsFailed": "GPS 위치 신호를 가져올 수 없습니다.",
+    "gpsPermissionDenied": "위치 권한이 거부되었습니다. 휴대폰 브라우저 설정에서 위치 정보 접근을 허용하세요.",
+    "gpsPositionUnavailable": "위치 서비스를 일시적으로 사용할 수 없습니다. 야외 개방된 곳으로 이동하거나 좌표를 직접 입력하세요.",
+    "gpsTimeout": "GPS 신호 수신 시간이 초과되었습니다. 다시 시도하거나 위도와 경도를 직접 입력하세요.",
+    "gyroUnsupported": "이 기기는 자이로 / 전자 나침반 센서를 지원하지 않습니다.",
+    "gyroPermissionDenied": "iOS 동작 및 방향 권한이 거부되었습니다. Safari 설정에서 접근을 허용하세요.",
+    "gyroHttpsRequired": "HTTPS로 접속해야 하며, 버튼을 눌러 iOS 자이로 권한을 허용해야 합니다.",
+    "gyroNoData": "자이로 데이터가 감지되지 않았습니다. 하드웨어 나침반이 없는 데스크톱에서는 아래 나침반을 드래그하거나 방위각을 직접 입력하세요."
+  },
+  "viewport": {
+    "webglUnsupported": "이 브라우저는 WebGL 3D 렌더링을 지원하지 않습니다. \"2D 시공도\"로 전환해 정확한 도면을 확인하세요.",
+    "webglContextLost": "WebGL 컨텍스트가 일시 중단되었습니다. 복구를 기다리거나 2D 도면으로 전환하세요.",
+    "expandControls": "뷰 컨트롤 펼치기",
+    "collapseControls": "컨트롤 바 접기",
+    "presetIso": "등각 뷰",
+    "presetTop": "상단 뷰",
+    "presetSide": "측면 단면",
+    "buildPlateToggleTitle": "Bambu PEI 빌드 플레이트 표시 전환",
+    "buildPlateLabel": "PEI 플레이트",
+    "layerSplitLabel": "색상 레이어",
+    "layerSplitAria": "AMS 다색 레이어 분해 미리보기",
+    "resetLayerSplit": "레이어 초기화"
+  }
+}

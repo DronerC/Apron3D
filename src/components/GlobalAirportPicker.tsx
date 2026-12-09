@@ -51,7 +51,6 @@ export const GlobalAirportPicker: React.FC<GlobalAirportPickerProps> = ({
     .toLowerCase()
     .startsWith('zh');
   const pickLocalizedName = (zh: string, en: string) => (isZhLanguage ? zh : en);
-  const pickAlternateName = (zh: string, en: string) => (isZhLanguage ? en : zh);
 
   // Debounce search text
   useEffect(() => {
@@ -280,7 +279,7 @@ export const GlobalAirportPicker: React.FC<GlobalAirportPickerProps> = ({
               {countries.map((co) => (
                 <option key={co.code} value={co.code}>
                   {pickLocalizedName(co.nameZh, co.nameEn)}{' '}
-                  {co.nameEn !== co.nameZh ? `(${pickAlternateName(co.nameZh, co.nameEn)})` : ''} ·{' '}
+                  {isZhLanguage && co.nameEn !== co.nameZh ? `(${co.nameEn})` : ''} ·{' '}
                   {co.count}
                 </option>
               ))}
@@ -311,11 +310,8 @@ export const GlobalAirportPicker: React.FC<GlobalAirportPickerProps> = ({
               {regions.map((rg) => (
                 <option key={rg.code} value={rg.code}>
                   {pickLocalizedName(rg.nameZh, rg.nameEn)}
-                  {rg.nameEn !== rg.nameZh
-                    ? ` (${pickAlternateName(rg.nameZh, rg.nameEn).replace(
-                        /\s+Province|\s+Municipality/gi,
-                        ''
-                      )})`
+                  {isZhLanguage && rg.nameEn !== rg.nameZh
+                    ? ` (${rg.nameEn.replace(/\s+Province|\s+Municipality/gi, '')})`
                     : ''}{' '}
                   · {rg.count}
                 </option>
@@ -398,12 +394,8 @@ export const GlobalAirportPicker: React.FC<GlobalAirportPickerProps> = ({
                         isSelected ? 'text-slate-300' : 'text-slate-500'
                       }`}
                     >
-                      {t(SIZE_LABELS[ap.type])} ·{' '}
-                      {pickLocalizedName(ap.countryNameZh, ap.countryNameEn)}
-                      {ap.regionName
-                        ? ` / ${pickLocalizedName(ap.regionName, ap.regionNameEn)}`
-                        : ''}{' '}
-                      ·{' '}
+                      {t(SIZE_LABELS[ap.type])} · {pickLocalizedName(ap.countryNameZh, ap.countryNameEn)}
+                      {ap.regionName ? ` / ${pickLocalizedName(ap.regionName, ap.regionNameEn)}` : ''} ·{' '}
                       {formatCoordinate(ap.latitude, true, coordFormat)}{' '}
                       {formatCoordinate(ap.longitude, false, coordFormat)}
                       {ap.elevationMeters !== null ? ` · ${ap.elevationMeters}m` : ''}

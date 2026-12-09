@@ -1,1 +1,304 @@
-{}
+{
+  "airports": {
+    "dbTitle": "Global commercial & general aviation airport database",
+    "dbStats": "{{airports}} airports · {{countries}} countries/regions",
+    "unpackingIndex": "Unpacking the offline index...",
+    "nearestTitle": "Airports nearest to your current GPS position",
+    "distanceKm": "{{distance}} km away",
+    "select": "Select",
+    "searchPlaceholder": "Search ICAO / IATA / airport name / city (e.g. ZSPD, LAX, Tokyo, Beijing)",
+    "clearSearchAria": "Clear search",
+    "continentFilter": "1. Continent",
+    "resetFilters": "Reset all filters",
+    "allContinents": "All continents",
+    "countryFilter": "2. Country / region",
+    "allCountriesOption": "All countries ({{total}})",
+    "regionFilter": "3. Province / state / district",
+    "selectCountryFirst": "Select a country first",
+    "noSubRegions": "No sub-regions",
+    "allRegionsOption": "All regions ({{total}})",
+    "matchCount": "{{total}} matched",
+    "loadingIndex": "Loading the offline index of 49,349 airports locally in your browser...",
+    "noResults": "No airports match the current filters. Switch to \"All incl. general aviation\" or clear the keyword and try again.",
+    "loadMore": "Load more ({{remaining}} remaining)",
+    "size": {
+      "large": "Large international",
+      "medium": "Medium airport",
+      "small": "Small general aviation",
+      "seaplane": "Seaplane base"
+    },
+    "filter": {
+      "major": "Medium & large commercial",
+      "largeOnly": "Large international only",
+      "all": "All incl. general aviation"
+    },
+    "loadFailed": "Unable to load the global airport data bundle. Please refresh and try again.",
+    "error": {
+      "loadFailed": "Unable to load the static airport data bundle ({{status}})",
+      "incomplete": "The static airport data bundle is incomplete"
+    }
+  },
+  "app": {
+    "nav": {
+      "sensors": "Live Sensors",
+      "airports": "Global Airports",
+      "spec": "Sign Spec",
+      "print": "Layered Printing",
+      "export3mf": "Export 3MF"
+    },
+    "hero": {
+      "title": "ICAO Airport Stand Sign 3D Studio",
+      "subtitle": "Reads your phone's GPS coordinates and gyroscope heading to generate yellow-background, black-legend stand signs and Bambu Studio multi-color layered 3MF files in real time"
+    },
+    "viewMode": {
+      "solid": "3D Solid Preview",
+      "exploded": "AMS Layer Exploded View",
+      "blueprint": "2D Construction Blueprint"
+    },
+    "tabs": {
+      "sensors": "Sensors",
+      "print": "Size & Layers"
+    },
+    "mobileNav": {
+      "ariaLabel": "Mobile main navigation",
+      "airports": "Airports",
+      "spec": "Spec",
+      "layers": "Layers",
+      "export": "Export"
+    },
+    "printMode": {
+      "reliefSummary": "Relief Layers (Universal)",
+      "inlaySummary": "Flush Inlay 2-Color (PEI Face-Down)",
+      "relief": {
+        "title": "Relief Layers (Universal)",
+        "desc": "The legend is raised above the yellow base; printable with AMS automatic color changes or with a single-extruder pause and filament swap"
+      },
+      "inlay": {
+        "title": "Flush Inlay 2-Color (AMS Only)",
+        "desc": "The legend is inlaid flush into the top layer; place it face down on a PEI plate for a flat matte surface"
+      }
+    },
+    "telemetry": {
+      "overallSize": "Finished Size",
+      "amsSlots": "AMS Color Slots",
+      "colorCount": "{{count}}-color setup",
+      "totalLayers": "Total Sliced Layers ({{layerHeight}}mm)",
+      "layerCount": "{{count}} layers",
+      "pauseAtLayer": " · color change at L{{layer}}",
+      "sameLayerInlay": " · same-layer inlay",
+      "estimatedFilament": "Est. PLA Filament"
+    },
+    "export": {
+      "bambuImport": "One-Click Import to Bambu Studio",
+      "packaging": "Packaging 3MF...",
+      "download3mf": "Download Layered .3MF File"
+    },
+    "sensors": {
+      "start": "Start GPS & Gyroscope",
+      "stop": "Stop Live Sensors",
+      "lock": "Lock Current Reading",
+      "locked": "Reading Locked",
+      "gpsLabel": "GPS: ",
+      "gpsActive": "Fix acquired (±{{accuracy}} m)",
+      "gpsRequesting": "Acquiring satellites...",
+      "gpsDenied": "Permission not granted",
+      "gpsIdle": "Idle / manual",
+      "gyroLabel": "Gyroscope: ",
+      "gyroAbsolute": "Absolute magnetic heading",
+      "gyroRelative": "Relative heading",
+      "gyroRequesting": "Awaiting permission",
+      "gyroManual": "Manual compass"
+    },
+    "fields": {
+      "latitude": "Latitude (°)",
+      "longitude": "Longitude (°)",
+      "heading": "Nose Heading (0–359°)",
+      "elevation": "Elevation (m)",
+      "elevationPlaceholder": "Optional"
+    },
+    "presets": {
+      "title": "Common Airport Stand Presets",
+      "browseAll": "Browse 49,000+ airports worldwide →"
+    },
+    "spec": {
+      "standId": "Stand ID",
+      "standIdPlaceholder": "e.g. 204 / A12",
+      "icao": "Airport ICAO Code",
+      "icaoPlaceholder": "e.g. ZSPD / ZBAA",
+      "subLabel": "Stand Note / Wingspan Class (letters and digits only, used for 3D engraving)",
+      "subLabelPlaceholder": "e.g. CODE E / MAX B77W / GATE 24",
+      "layoutTitle": "ICAO Sign Layout Standards",
+      "coordFormat": "Coordinate Format",
+      "headingRef": "Heading Reference",
+      "declination": "Local Magnetic Declination Correction",
+      "colorScheme": "ICAO Colors & AMS Filament Plan"
+    },
+    "layout": {
+      "standardSplit": "Standard Two-Panel",
+      "apronSquare": "Apron Coordinate Square",
+      "compactPlate": "Compact Nameplate"
+    },
+    "coordFormat": {
+      "ddm": "Deg/Min",
+      "dms": "Deg/Min/Sec",
+      "dd": "Decimal"
+    },
+    "headingRef": {
+      "magnetic": "Magnetic (°M)",
+      "true": "True (°T)"
+    },
+    "glyph": {
+      "borderFrame": "Black Border",
+      "aircraftGlyph": "Aircraft Nose Outline",
+      "headingArrow": "Direction Arrow"
+    },
+    "print": {
+      "structureTitle": "Multi-Color Print Structure",
+      "dimensionsTitle": "Dimensions & Layer Height (mm)",
+      "width": "Sign Width (X)",
+      "height": "Sign Height (Y)",
+      "baseThickness": "Base Thickness",
+      "inlayDepth": "Inlay Depth",
+      "legendHeight": "Legend Raise Height",
+      "cornerRadius": "Corner Radius",
+      "layerHeight": "Layer Height",
+      "mountingTitle": "Mounting Holes",
+      "layerListTitle": "Color Layers Embedded in the 3MF",
+      "slotLabel": "Slot {{slot}} · {{name}}"
+    },
+    "mounting": {
+      "none": "Flat, No Holes",
+      "corners4": "4 Corner M3 Holes",
+      "sides2": "2 Side Hanging Holes",
+      "keychain": "Single Lanyard Hole"
+    },
+    "guide": {
+      "step1Title": "01. Capture Position and Heading On-Site",
+      "step1Body": "Open this site in your phone's browser, tap \"Start GPS & Gyroscope\" and hold the phone flat, pointing it along the nose-in parking direction of the stand. Once the fix accuracy settles, tap \"Lock Current Reading\" to freeze the live coordinates and magnetic heading into the sign.",
+      "step2Title": "02. Model the ICAO Yellow/Black Sign in 3D",
+      "step2Body": "Built on the ICAO Annex 14 stand marking standards, the generator creates a watertight 3D mesh in real time using a non-self-intersecting aviation geometric font, and supports two multi-color structures: \"Relief Layers\" and \"AMS face-down flush inlay\".",
+      "step3Title": "03. One-Click Import to Bambu Studio and Print",
+      "step3BodyBefore": "The exported .3MF embeds separate color parts, ",
+      "step3BodyAfter": " and AMS color presets. On a computer you can launch the slicer directly via the protocol handler; on a phone, scan the QR code to send the 3MF to your computer and start printing right away."
+    },
+    "footer": {
+      "tagline": "Apron3D · ICAO Stand Sign & Multi-Color 3MF Generator"
+    }
+  },
+  "blueprint": {
+    "drawingTitle": "ICAO Annex 14 Engineering Drawing",
+    "scaleLabel": "Scale 1:1 (mm)",
+    "modeInlay": "Dual-color inlay",
+    "modeRelief": "Layered relief",
+    "drawingAria": "2D engineering drawing of the stand sign",
+    "layerSectionTitle": "Z-axis multi-color layer cross-section (layer height {{layerHeight}} mm)",
+    "totalLayersSummary": "Total {{layers}} layers · {{height}} mm",
+    "reliefLegendLayer": "AMS slot {{slots}} raised legend layer",
+    "reliefBaseLayer": "AMS slot 1 yellow base",
+    "inlayTopLayer": "Top inlay layer",
+    "inlaySameLayerLegend": "AMS multi-color inlay on a single layer",
+    "inlayBaseLayer": "Base support layer",
+    "inlayBackplate": "AMS slot 1 solid yellow backplate"
+  },
+  "compass": {
+    "ariaLabel": "Stand nose heading compass",
+    "gyroLocked": "Gyroscope locked",
+    "gyroLiveTracking": "Gyroscope live tracking",
+    "manualHint": "Drag the compass or fine-tune manually",
+    "tiltReadout": "Pitch {{pitch}}° / Roll {{roll}}°"
+  },
+  "meta": {
+    "title": "Apron3D — Airport Stand Sign 3D & Multi-Color 3MF Generator",
+    "description": "Generate ICAO airport stand signs (yellow background, black legend) in 3D from your phone's gyroscope heading and GPS coordinates, and export multi-color 3MF files for Bambu Studio."
+  },
+  "languageSwitcher": {
+    "label": "Select language"
+  },
+  "export": {
+    "title": "Bambu Studio Multi-Color 3MF Export & Print",
+    "subtitle": "Generated locally in your browser · AMS filament colors, multi-body part mapping and layer parameters included",
+    "closeAriaLabel": "Close export dialog",
+    "loading": "Packaging the multi-color 3MF mesh and Bambu Studio AMS profile locally...",
+    "buildError": "Failed to generate the 3MF file. Please try again.",
+    "inlayFlipTitle": "Auto-flip 180° in inlay mode (print face down on the PEI plate)",
+    "inlayFlipHint": "Recommended: the legend and yellow base are printed flat against the textured PEI plate, giving the finished top face a matte texture and a perfectly flat surface.",
+    "launchBambu": "Launch Bambu Studio",
+    "downloadWithProtocol": "Download multi-color .3MF file",
+    "download": "Download multi-color .3MF (double-click to import into Bambu Studio)",
+    "protocolSent": "The <protocol>bambustudio://</protocol> open command has been sent. If the slicer did not launch automatically, download the <ext>.3MF</ext> file, then double-click it or drag it into Bambu Studio.",
+    "downloadHint": "Once the download finishes, double-click the <ext>.3MF</ext> file or drag it into Bambu Studio / OrcaSlicer — the software automatically detects the color-separated parts and AMS slot filament colors.",
+    "partCount": "{{parts}} color parts",
+    "triangleCount": "{{triangles}} triangles",
+    "amsManifestTitle": "AMS filament slots and layer change schedule (layer height {{layerHeight}} mm)",
+    "amsSlotLabel": "AMS slot {{slot}} · {{name}}",
+    "layerRange": "Layers {{start}}–{{end}}",
+    "pauseHint": "Tip for single-color printers without AMS: drag the preview slider to <target>layer {{layer}} (Z = {{z}} mm)</target>, then right-click to add a \"Pause print (M600)\" so you can swap in black filament manually for two-color printing.",
+    "qrTitle": "Capture on site with your phone → export on your computer (fully static, never expires)",
+    "qrDesc": "The sign's coordinates, heading and dimensions are encoded in this link. After capturing on your phone, open the link or scan the code on your computer to download the exact same multi-color 3MF.",
+    "qrAlt": "QR code for syncing the sign configuration from phone to computer",
+    "copied": "Copied",
+    "copyLink": "Copy link",
+    "stlFallbackPrompt": "Need a universal single-file mesh?",
+    "downloadStl": "Download merged binary STL"
+  },
+  "presets": {
+    "zspd": "Shanghai Pudong T2",
+    "zbaa": "Beijing Capital T3",
+    "vhhh": "Hong Kong Chek Lap Kok",
+    "zggg": "Guangzhou Baiyun T2",
+    "rjtt": "Tokyo Haneda T3"
+  },
+  "schemes": {
+    "icaoYellowBlack": {
+      "label": "ICAO Standard Yellow / Black",
+      "subtitle": "Annex 14 aviation yellow + matte charcoal (2-color AMS)"
+    },
+    "amberCarbon": {
+      "label": "Apron Amber / Carbon Black",
+      "subtitle": "High-contrast engineering warm yellow + matte black (2-color AMS)"
+    },
+    "icaoTricolor": {
+      "label": "Tricolor Heading Highlight",
+      "subtitle": "Aviation yellow base + black legend + safety red heading mark (3-color AMS)"
+    },
+    "filament": {
+      "aviationYellow": "Aviation Warning Yellow",
+      "matteCharcoal": "Matte Charcoal",
+      "engineeringAmber": "Engineering Amber",
+      "carbonMatteBlack": "Carbon Matte Black",
+      "aviationSafetyRed": "Aviation Safety Red"
+    },
+    "layers": {
+      "aviationYellowInlay": "Aviation Warning Yellow (body + inlay base)",
+      "engineeringAmberInlay": "Engineering Amber (body + inlay base)",
+      "matteCharcoalInlay": "Matte Charcoal (top inlay)",
+      "carbonMatteBlackInlay": "Carbon Matte Black (top inlay)",
+      "aviationSafetyRedInlay": "Aviation Safety Red (heading inlay)"
+    }
+  },
+  "sensors": {
+    "gpsUnsupported": "This browser does not support the Geolocation API. Enter coordinates manually or pick an airport preset.",
+    "gpsFailed": "Unable to obtain a GPS fix.",
+    "gpsPermissionDenied": "Location permission denied. Allow location access in your mobile browser settings.",
+    "gpsPositionUnavailable": "Location service is temporarily unavailable. Move to an open outdoor area or enter coordinates manually.",
+    "gpsTimeout": "GPS fix timed out. Retry, or enter the latitude and longitude manually.",
+    "gyroUnsupported": "This device does not support gyroscope / compass sensors.",
+    "gyroPermissionDenied": "iOS motion and orientation permission denied. Allow access in Safari settings.",
+    "gyroHttpsRequired": "HTTPS is required, and you must tap the button to grant iOS gyroscope permission.",
+    "gyroNoData": "No gyroscope data detected. On desktops without a hardware compass, drag the compass below or enter a heading."
+  },
+  "viewport": {
+    "webglUnsupported": "This browser does not support WebGL 3D rendering. Switch to the 2D construction blueprint to view an accurate drawing.",
+    "webglContextLost": "The WebGL context is suspended. Waiting for it to recover, or switch to the 2D drawing.",
+    "expandControls": "Expand view controls",
+    "collapseControls": "Collapse control bar",
+    "presetIso": "Isometric",
+    "presetTop": "Top-down",
+    "presetSide": "Side section",
+    "buildPlateToggleTitle": "Toggle the Bambu PEI build plate display",
+    "buildPlateLabel": "PEI Plate",
+    "layerSplitLabel": "Color layers",
+    "layerSplitAria": "AMS multi-color layer explosion preview",
+    "resetLayerSplit": "Reset layers"
+  }
+}

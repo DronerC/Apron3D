@@ -1,1 +1,304 @@
-{}
+{
+  "airports": {
+    "dbTitle": "Globale Flughafendatenbank (Linien- & Privatluftfahrt)",
+    "dbStats": "{{airports}} Flughäfen · {{countries}} Länder/Regionen",
+    "unpackingIndex": "Offline-Index wird entpackt...",
+    "nearestTitle": "Flughäfen nahe Ihrer aktuellen GPS-Position",
+    "distanceKm": "{{distance}} km entfernt",
+    "select": "Wählen",
+    "searchPlaceholder": "ICAO / IATA / Flughafenname / Stadt suchen (z. B. ZSPD, LAX, Tokio, Peking)",
+    "clearSearchAria": "Suche löschen",
+    "continentFilter": "1. Kontinent",
+    "resetFilters": "Alle Filter zurücksetzen",
+    "allContinents": "Alle Kontinente",
+    "countryFilter": "2. Land / Region",
+    "allCountriesOption": "Alle Länder ({{total}})",
+    "regionFilter": "3. Bundesland / Staat / Bezirk",
+    "selectCountryFirst": "Bitte zuerst ein Land wählen",
+    "noSubRegions": "Keine Unterregionen",
+    "allRegionsOption": "Alle Regionen ({{total}})",
+    "matchCount": "{{total}} Treffer",
+    "loadingIndex": "Offline-Index mit 49,349 Flughäfen wird lokal im Browser geladen...",
+    "noResults": "Keine Flughäfen entsprechen den aktuellen Filtern. Wechseln Sie zu „Alle inkl. Privatluftfahrt“ oder löschen Sie den Suchbegriff und versuchen Sie es erneut.",
+    "loadMore": "Mehr laden ({{remaining}} verbleibend)",
+    "size": {
+      "large": "Groß, international",
+      "medium": "Mittelgroß",
+      "small": "Klein, Privatluftfahrt",
+      "seaplane": "Wasserflughafen"
+    },
+    "filter": {
+      "major": "Mittel & groß (Linie)",
+      "largeOnly": "Nur groß, international",
+      "all": "Alle inkl. Privatluftfahrt"
+    },
+    "loadFailed": "Das globale Flughafendatenpaket konnte nicht geladen werden. Bitte aktualisieren Sie die Seite.",
+    "error": {
+      "loadFailed": "Statisches Flughafendatenpaket konnte nicht geladen werden ({{status}})",
+      "incomplete": "Das statische Flughafendatenpaket ist unvollständig"
+    }
+  },
+  "app": {
+    "nav": {
+      "sensors": "Live-Sensoren",
+      "airports": "Weltweite Flughäfen",
+      "spec": "Schildnorm",
+      "print": "Schichtdruck",
+      "export3mf": "3MF exportieren"
+    },
+    "hero": {
+      "title": "ICAO-Standplatzschild 3D-Studio",
+      "subtitle": "Liest GPS-Koordinaten und Gyroskop-Steuerkurs Ihres Smartphones aus und erzeugt in Echtzeit gelbe Standplatzschilder mit schwarzer Schrift sowie mehrfarbige 3MF-Dateien für Bambu Studio"
+    },
+    "viewMode": {
+      "solid": "3D-Vollvorschau",
+      "exploded": "AMS-Schichtexplosion",
+      "blueprint": "2D-Bauplan"
+    },
+    "tabs": {
+      "sensors": "Sensoren",
+      "print": "Maße & Schichten"
+    },
+    "mobileNav": {
+      "ariaLabel": "Mobile Hauptnavigation",
+      "airports": "Flughäfen",
+      "spec": "Norm",
+      "layers": "Schichten",
+      "export": "Export"
+    },
+    "printMode": {
+      "reliefSummary": "Reliefschichten (universal)",
+      "inlaySummary": "Einlage 2-farbig (PEI, Schrift unten)",
+      "relief": {
+        "title": "Reliefschichten (universal)",
+        "desc": "Die Schrift ragt über den gelben Grund hinaus; druckbar mit automatischem AMS-Farbwechsel oder per Pause und Filamentwechsel am Einzeldüsen-Drucker"
+      },
+      "inlay": {
+        "title": "Einlage 2-farbig (nur AMS)",
+        "desc": "Die Schrift wird bündig in die oberste Schicht eingelegt; mit der Oberseite nach unten auf der PEI-Platte entsteht eine plane, matte Oberfläche"
+      }
+    },
+    "telemetry": {
+      "overallSize": "Fertigmaße",
+      "amsSlots": "AMS-Farbplätze",
+      "colorCount": "{{count}}-Farb-Setup",
+      "totalLayers": "Schichten gesamt ({{layerHeight}}mm)",
+      "layerCount": "{{count}} Schichten",
+      "pauseAtLayer": " · Farbwechsel bei L{{layer}}",
+      "sameLayerInlay": " · Einlage in derselben Schicht",
+      "estimatedFilament": "PLA-Filament ca."
+    },
+    "export": {
+      "bambuImport": "Ein-Klick-Import in Bambu Studio",
+      "packaging": "3MF wird gepackt...",
+      "download3mf": "Geschichtete .3MF-Datei laden"
+    },
+    "sensors": {
+      "start": "GPS & Gyroskop starten",
+      "stop": "Live-Sensoren stoppen",
+      "lock": "Aktuellen Messwert sperren",
+      "locked": "Messwert gesperrt",
+      "gpsLabel": "GPS: ",
+      "gpsActive": "Position ermittelt (±{{accuracy}} m)",
+      "gpsRequesting": "Satelliten werden gesucht...",
+      "gpsDenied": "Berechtigung verweigert",
+      "gpsIdle": "Inaktiv / manuell",
+      "gyroLabel": "Gyroskop: ",
+      "gyroAbsolute": "Absoluter Magnetkurs",
+      "gyroRelative": "Relativer Steuerkurs",
+      "gyroRequesting": "Warten auf Berechtigung",
+      "gyroManual": "Manueller Kompass"
+    },
+    "fields": {
+      "latitude": "Breitengrad (°)",
+      "longitude": "Längengrad (°)",
+      "heading": "Steuerkurs Flugzeugnase (0–359°)",
+      "elevation": "Höhe (m)",
+      "elevationPlaceholder": "Optional"
+    },
+    "presets": {
+      "title": "Häufige Standplatz-Vorlagen",
+      "browseAll": "49,000+ Flughäfen weltweit durchsuchen →"
+    },
+    "spec": {
+      "standId": "Standplatz-ID",
+      "standIdPlaceholder": "z. B. 204 / A12",
+      "icao": "ICAO-Flughafencode",
+      "icaoPlaceholder": "z. B. ZSPD / ZBAA",
+      "subLabel": "Standplatznotiz / Spannweitenklasse (nur Buchstaben und Ziffern, für die 3D-Gravur)",
+      "subLabelPlaceholder": "z. B. CODE E / MAX B77W / GATE 24",
+      "layoutTitle": "ICAO-Schildlayout-Normen",
+      "coordFormat": "Koordinatenformat",
+      "headingRef": "Steuerkurs-Referenz",
+      "declination": "Korrektur der lokalen Magnetdeklation",
+      "colorScheme": "ICAO-Farben & AMS-Filamentplan"
+    },
+    "layout": {
+      "standardSplit": "Standard-Zweifeld",
+      "apronSquare": "Vorfeld-Koordinatenquadrat",
+      "compactPlate": "Kompaktes Typenschild"
+    },
+    "coordFormat": {
+      "ddm": "Grad/Min",
+      "dms": "Grad/Min/Sek",
+      "dd": "Dezimal"
+    },
+    "headingRef": {
+      "magnetic": "Magnetisch (°M)",
+      "true": "Rechtweisend (°T)"
+    },
+    "glyph": {
+      "borderFrame": "Schwarzer Rahmen",
+      "aircraftGlyph": "Flugzeugnase-Kontur",
+      "headingArrow": "Richtungspfeil"
+    },
+    "print": {
+      "structureTitle": "Mehrfarbige Druckstruktur",
+      "dimensionsTitle": "Maße & Schichthöhe (mm)",
+      "width": "Schildbreite (X)",
+      "height": "Schildhöhe (Y)",
+      "baseThickness": "Grundplattendicke",
+      "inlayDepth": "Einlagentiefe",
+      "legendHeight": "Schrift-Erhebung",
+      "cornerRadius": "Eckradius",
+      "layerHeight": "Schichthöhe",
+      "mountingTitle": "Befestigungsbohrungen",
+      "layerListTitle": "In der 3MF enthaltene Farbschichten",
+      "slotLabel": "Platz {{slot}} · {{name}}"
+    },
+    "mounting": {
+      "none": "Ohne Bohrungen",
+      "corners4": "4× M3-Eckbohrungen",
+      "sides2": "2 seitliche Bohrungen",
+      "keychain": "Einzelne Öse"
+    },
+    "guide": {
+      "step1Title": "01. Position und Steuerkurs vor Ort erfassen",
+      "step1Body": "Öffnen Sie diese Seite im Browser Ihres Smartphones, tippen Sie auf „GPS & Gyroskop starten“ und halten Sie das Gerät flach in Parkrichtung der Flugzeugnase am Standplatz. Sobald sich die Positionsgenauigkeit stabilisiert hat, tippen Sie auf „Aktuellen Messwert sperren“, um Koordinaten und Magnetsteuerkurs im Schild zu fixieren.",
+      "step2Title": "02. ICAO-Schild in Gelb/Schwarz in 3D modellieren",
+      "step2Body": "Nach den Standplatz-Markierungsnormen von ICAO Annex 14 erzeugt der Generator in Echtzeit ein wasserdichtes 3D-Netz mit einer überschneidungsfreien Luftfahrt-Geometrieschrift und unterstützt zwei Mehrfarbstrukturen: „Reliefschichten“ und „AMS-Einlage mit der Oberseite nach unten“.",
+      "step3Title": "03. Ein-Klick-Import in Bambu Studio und Druck",
+      "step3BodyBefore": "Die exportierte .3MF-Datei enthält separate Farbteile, ",
+      "step3BodyAfter": " und AMS-Farbpresets. Am Computer lässt sich der Slicer direkt über das Protokoll starten; am Smartphone übertragen Sie die 3MF per QR-Code auf den Computer und drucken sofort."
+    },
+    "footer": {
+      "tagline": "Apron3D · ICAO-Standplatzschild- & Mehrfarb-3MF-Generator"
+    }
+  },
+  "blueprint": {
+    "drawingTitle": "ICAO Annex 14 Konstruktionszeichnung",
+    "scaleLabel": "Maßstab 1:1 (mm)",
+    "modeInlay": "Zweifarbige Einlage",
+    "modeRelief": "Reliefschichten",
+    "drawingAria": "2D-Konstruktionszeichnung des Standplatzschilds",
+    "layerSectionTitle": "Mehrfarb-Schichtquerschnitt entlang der Z-Achse (Schichthöhe {{layerHeight}} mm)",
+    "totalLayersSummary": "Gesamt {{layers}} Schichten · {{height}} mm",
+    "reliefLegendLayer": "AMS-Platz {{slots}} erhabene Schriftschicht",
+    "reliefBaseLayer": "AMS-Platz 1 gelbe Grundplatte",
+    "inlayTopLayer": "Obere Einlagenschicht",
+    "inlaySameLayerLegend": "AMS-Mehrfarbeinlage in einer Schicht",
+    "inlayBaseLayer": "Stützschicht der Grundplatte",
+    "inlayBackplate": "AMS-Platz 1 rein gelbe Rückplatte"
+  },
+  "compass": {
+    "ariaLabel": "Standplatz-Kompass für die Flugzeugnase",
+    "gyroLocked": "Gyroskop gesperrt",
+    "gyroLiveTracking": "Gyroskop-Live-Verfolgung",
+    "manualHint": "Kompass ziehen oder manuell feinjustieren",
+    "tiltReadout": "Nicken {{pitch}}° / Rollen {{roll}}°"
+  },
+  "meta": {
+    "title": "Apron3D — Flughafen-Standplatzschild in 3D & Mehrfarb-3MF-Generator",
+    "description": "Erzeugen Sie ICAO-Flughafen-Standplatzschilder (gelber Grund, schwarze Schrift) in 3D aus Gyroskop-Steuerkurs und GPS-Koordinaten Ihres Smartphones und exportieren Sie mehrfarbige 3MF-Dateien für Bambu Studio."
+  },
+  "languageSwitcher": {
+    "label": "Sprache wählen"
+  },
+  "export": {
+    "title": "Bambu Studio Mehrfarb-3MF-Export & Druck",
+    "subtitle": "Lokal im Browser erzeugt · AMS-Filamentfarben, Mehrkörper-Teilezuordnung und Schichtparameter enthalten",
+    "closeAriaLabel": "Exportfenster schließen",
+    "loading": "Mehrfarbiges 3MF-Netz und Bambu Studio AMS-Profil werden lokal gepackt...",
+    "buildError": "Fehler beim Erzeugen der 3MF-Datei. Bitte erneut versuchen.",
+    "inlayFlipTitle": "Automatische 180°-Drehung im Einlagemodus (Oberseite nach unten auf der PEI-Platte drucken)",
+    "inlayFlipHint": "Empfohlen: Schrift und gelber Grund liegen plan auf der strukturierten PEI-Platte, sodass die Sichtseite matt und vollkommen eben wird.",
+    "launchBambu": "Bambu Studio starten",
+    "downloadWithProtocol": "Mehrfarbige .3MF-Datei laden",
+    "download": "Mehrfarbige .3MF laden (Doppelklick zum Import in Bambu Studio)",
+    "protocolSent": "Der Öffnen-Befehl <protocol>bambustudio://</protocol> wurde gesendet. Falls sich der Slicer nicht automatisch öffnet, laden Sie die <ext>.3MF</ext>-Datei und doppelklicken Sie darauf oder ziehen Sie sie in Bambu Studio.",
+    "downloadHint": "Doppelklicken Sie nach dem Download auf die <ext>.3MF</ext>-Datei oder ziehen Sie sie in Bambu Studio / OrcaSlicer – die Software erkennt die Farbteile und AMS-Filamentfarben automatisch.",
+    "partCount": "{{parts}} Farbteile",
+    "triangleCount": "{{triangles}} Dreiecke",
+    "amsManifestTitle": "AMS-Filamentplätze und Farbwechselplan (Schichthöhe {{layerHeight}} mm)",
+    "amsSlotLabel": "AMS-Platz {{slot}} · {{name}}",
+    "layerRange": "Schichten {{start}}–{{end}}",
+    "pauseHint": "Tipp für Einzelfarbdrucker ohne AMS: Ziehen Sie den Vorschau-Regler auf <target>Schicht {{layer}} (Z = {{z}} mm)</target>, klicken Sie mit der rechten Maustaste und fügen Sie „Druck pausieren (M600)“ hinzu, um schwarzes Filament manuell zu wechseln und zweifarbig zu drucken.",
+    "qrTitle": "Vor Ort am Smartphone erfassen → am Computer exportieren (vollstatisch, läuft nie ab)",
+    "qrDesc": "Koordinaten, Steuerkurs und Maße des Schilds sind in diesem Link kodiert. Nach dem Erfassen am Smartphone öffnen Sie den Link am Computer oder scannen den Code, um dieselbe Mehrfarb-3MF zu laden.",
+    "qrAlt": "QR-Code zum Abgleich der Schildkonfiguration vom Smartphone auf den Computer",
+    "copied": "Kopiert",
+    "copyLink": "Link kopieren",
+    "stlFallbackPrompt": "Universelles Netz in einer Datei nötig?",
+    "downloadStl": "Zusammengeführte Binär-STL laden"
+  },
+  "presets": {
+    "zspd": "Shanghai Pudong T2",
+    "zbaa": "Peking Capital T3",
+    "vhhh": "Hongkong Chek Lap Kok",
+    "zggg": "Guangzhou Baiyun T2",
+    "rjtt": "Tokio Haneda T3"
+  },
+  "schemes": {
+    "icaoYellowBlack": {
+      "label": "ICAO-Standard Gelb / Schwarz",
+      "subtitle": "Annex 14 Luftfahrtgelb + mattes Anthrazit (2-Farb-AMS)"
+    },
+    "amberCarbon": {
+      "label": "Vorfeld-Bernstein / Carbon-Schwarz",
+      "subtitle": "Kontrastreiches technisches Warmgelb + Mattschwarz (2-Farb-AMS)"
+    },
+    "icaoTricolor": {
+      "label": "Dreifarbig mit Steuerkurs-Hervorhebung",
+      "subtitle": "Luftfahrtgelber Grund + schwarze Schrift + Sicherheitsrot für den Steuerkurs (3-Farb-AMS)"
+    },
+    "filament": {
+      "aviationYellow": "Luftfahrt-Warngelb",
+      "matteCharcoal": "Mattes Anthrazit",
+      "engineeringAmber": "Technisches Bernstein",
+      "carbonMatteBlack": "Carbon-Mattsschwarz",
+      "aviationSafetyRed": "Luftfahrt-Sicherheitsrot"
+    },
+    "layers": {
+      "aviationYellowInlay": "Luftfahrt-Warngelb (Körper + Einlagegrund)",
+      "engineeringAmberInlay": "Technisches Bernstein (Körper + Einlagegrund)",
+      "matteCharcoalInlay": "Mattes Anthrazit (Einlage oben)",
+      "carbonMatteBlackInlay": "Carbon-Mattsschwarz (Einlage oben)",
+      "aviationSafetyRedInlay": "Luftfahrt-Sicherheitsrot (Steuerkurs-Einlage)"
+    }
+  },
+  "sensors": {
+    "gpsUnsupported": "Dieser Browser unterstützt die Geolocation-API nicht. Geben Sie Koordinaten manuell ein oder wählen Sie eine Flughafenvorlage.",
+    "gpsFailed": "GPS-Position konnte nicht ermittelt werden.",
+    "gpsPermissionDenied": "Standortberechtigung verweigert. Erlauben Sie den Standortzugriff in den Einstellungen Ihres mobilen Browsers.",
+    "gpsPositionUnavailable": "Der Standortdienst ist vorübergehend nicht verfügbar. Gehen Sie ins Freie oder geben Sie Koordinaten manuell ein.",
+    "gpsTimeout": "Zeitüberschreitung bei der GPS-Positionsbestimmung. Versuchen Sie es erneut oder geben Sie Breiten- und Längengrad manuell ein.",
+    "gyroUnsupported": "Dieses Gerät unterstützt keine Gyroskop-/Kompasssensoren.",
+    "gyroPermissionDenied": "iOS-Bewegungs- und Orientierungsberechtigung verweigert. Erlauben Sie den Zugriff in den Safari-Einstellungen.",
+    "gyroHttpsRequired": "HTTPS ist erforderlich, und Sie müssen die Schaltfläche antippen, um die iOS-Gyroskopberechtigung zu erteilen.",
+    "gyroNoData": "Keine Gyroskopdaten erkannt. Ziehen Sie am Desktop ohne Hardwarekompass den Kompass unten oder geben Sie einen Steuerkurs ein."
+  },
+  "viewport": {
+    "webglUnsupported": "Dieser Browser unterstützt kein WebGL-3D-Rendering. Wechseln Sie zum 2D-Bauplan, um eine exakte Zeichnung zu sehen.",
+    "webglContextLost": "Der WebGL-Kontext ist ausgesetzt. Warten Sie auf die Wiederherstellung oder wechseln Sie zur 2D-Zeichnung.",
+    "expandControls": "Ansichtssteuerung ausklappen",
+    "collapseControls": "Steuerleiste einklappen",
+    "presetIso": "Isometrisch",
+    "presetTop": "Aufsicht",
+    "presetSide": "Seitenschnitt",
+    "buildPlateToggleTitle": "Anzeige des Bambu-PEI-Druckbetts umschalten",
+    "buildPlateLabel": "PEI-Druckbett",
+    "layerSplitLabel": "Farbschichten",
+    "layerSplitAria": "Explosionsvorschau der AMS-Mehrfarbschichten",
+    "resetLayerSplit": "Schichten zurücksetzen"
+  }
+}

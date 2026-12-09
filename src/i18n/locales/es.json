@@ -1,1 +1,304 @@
-{}
+{
+  "airports": {
+    "dbTitle": "Base de datos mundial de aeropuertos comerciales y de aviación general",
+    "dbStats": "{{airports}} aeropuertos · {{countries}} países/regiones",
+    "unpackingIndex": "Descomprimiendo el índice sin conexión...",
+    "nearestTitle": "Aeropuertos más cercanos a su posición GPS actual",
+    "distanceKm": "A {{distance}} km",
+    "select": "Seleccionar",
+    "searchPlaceholder": "Buscar ICAO / IATA / nombre del aeropuerto / ciudad (p. ej. ZSPD, LAX, Tokio, Pekín)",
+    "clearSearchAria": "Borrar la búsqueda",
+    "continentFilter": "1. Continente",
+    "resetFilters": "Restablecer todos los filtros",
+    "allContinents": "Todos los continentes",
+    "countryFilter": "2. País / región",
+    "allCountriesOption": "Todos los países ({{total}})",
+    "regionFilter": "3. Provincia / estado / distrito",
+    "selectCountryFirst": "Seleccione primero un país",
+    "noSubRegions": "Sin subdivisiones",
+    "allRegionsOption": "Todas las regiones ({{total}})",
+    "matchCount": "{{total}} coincidencias",
+    "loadingIndex": "Cargando en el navegador el índice sin conexión de 49.349 aeropuertos de todo el mundo...",
+    "noResults": "Ningún aeropuerto coincide con los filtros actuales. Cambie a «Todos, incluida la aviación general» o borre la palabra clave e inténtelo de nuevo.",
+    "loadMore": "Cargar más (quedan {{remaining}})",
+    "size": {
+      "large": "Grande internacional",
+      "medium": "Aeropuerto mediano",
+      "small": "Pequeño de aviación general",
+      "seaplane": "Base de hidroaviones"
+    },
+    "filter": {
+      "major": "Comerciales medianos y grandes",
+      "largeOnly": "Solo grandes internacionales",
+      "all": "Todos, incluida la aviación general"
+    },
+    "loadFailed": "No se pudo cargar el paquete de datos mundial de aeropuertos. Actualice la página e inténtelo de nuevo.",
+    "error": {
+      "loadFailed": "No se pudo cargar el paquete de datos estático de aeropuertos ({{status}})",
+      "incomplete": "El paquete de datos estático de aeropuertos está incompleto"
+    }
+  },
+  "app": {
+    "nav": {
+      "sensors": "Sensores en vivo",
+      "airports": "Aeropuertos del mundo",
+      "spec": "Especificación",
+      "print": "Impresión por capas",
+      "export3mf": "Exportar 3MF"
+    },
+    "hero": {
+      "title": "Estudio 3D de señales ICAO de puesto de estacionamiento",
+      "subtitle": "Lee las coordenadas GPS y el rumbo del giroscopio de su teléfono para generar en tiempo real señales de puesto de estacionamiento de fondo amarillo y leyenda negra, y archivos 3MF multicapa para Bambu Studio"
+    },
+    "viewMode": {
+      "solid": "Vista previa 3D sólida",
+      "exploded": "Vista despiezada de capas AMS",
+      "blueprint": "Plano 2D de construcción"
+    },
+    "tabs": {
+      "sensors": "Sensores",
+      "print": "Tamaño y capas"
+    },
+    "mobileNav": {
+      "ariaLabel": "Navegación principal móvil",
+      "airports": "Aeropuertos",
+      "spec": "Especificación",
+      "layers": "Capas",
+      "export": "Exportar"
+    },
+    "printMode": {
+      "reliefSummary": "Capas en relieve (universal)",
+      "inlaySummary": "Incrustación a ras de 2 colores (PEI boca abajo)",
+      "relief": {
+        "title": "Capas en relieve (universal)",
+        "desc": "La leyenda sobresale sobre la base amarilla; se puede imprimir con el cambio de color automático del AMS o con una pausa y cambio de filamento en un solo extrusor"
+      },
+      "inlay": {
+        "title": "Incrustación a ras de 2 colores (solo AMS)",
+        "desc": "La leyenda se incrusta a ras en la capa superior; colóquela boca abajo sobre una placa PEI para obtener una superficie plana y mate"
+      }
+    },
+    "telemetry": {
+      "overallSize": "Tamaño final",
+      "amsSlots": "Ranuras de color AMS",
+      "colorCount": "Configuración de {{count}} colores",
+      "totalLayers": "Capas totales ({{layerHeight}}mm)",
+      "layerCount": "{{count}} capas",
+      "pauseAtLayer": " · cambio de color en L{{layer}}",
+      "sameLayerInlay": " · incrustación en la misma capa",
+      "estimatedFilament": "Filamento PLA estimado"
+    },
+    "export": {
+      "bambuImport": "Importar a Bambu Studio con un clic",
+      "packaging": "Empaquetando 3MF...",
+      "download3mf": "Descargar archivo .3MF por capas"
+    },
+    "sensors": {
+      "start": "Iniciar GPS y giroscopio",
+      "stop": "Detener sensores en vivo",
+      "lock": "Bloquear lectura actual",
+      "locked": "Lectura bloqueada",
+      "gpsLabel": "GPS: ",
+      "gpsActive": "Posición fijada (±{{accuracy}} m)",
+      "gpsRequesting": "Buscando satélites...",
+      "gpsDenied": "Permiso no concedido",
+      "gpsIdle": "En espera / manual",
+      "gyroLabel": "Giroscopio: ",
+      "gyroAbsolute": "Rumbo magnético absoluto",
+      "gyroRelative": "Rumbo relativo",
+      "gyroRequesting": "Esperando permiso",
+      "gyroManual": "Brújula manual"
+    },
+    "fields": {
+      "latitude": "Latitud (°)",
+      "longitude": "Longitud (°)",
+      "heading": "Rumbo del morro (0–359°)",
+      "elevation": "Elevación (m)",
+      "elevationPlaceholder": "Opcional"
+    },
+    "presets": {
+      "title": "Plantillas frecuentes de puesto de estacionamiento",
+      "browseAll": "Explorar más de 49.000 aeropuertos en todo el mundo →"
+    },
+    "spec": {
+      "standId": "ID del puesto de estacionamiento",
+      "standIdPlaceholder": "p. ej. 204 / A12",
+      "icao": "Código ICAO del aeropuerto",
+      "icaoPlaceholder": "p. ej. ZSPD / ZBAA",
+      "subLabel": "Nota del puesto / clase de envergadura (solo letras y números, para el grabado 3D)",
+      "subLabelPlaceholder": "p. ej. CODE E / MAX B77W / GATE 24",
+      "layoutTitle": "Normas de diseño de señales ICAO",
+      "coordFormat": "Formato de coordenadas",
+      "headingRef": "Referencia de rumbo",
+      "declination": "Corrección de declinación magnética local",
+      "colorScheme": "Colores ICAO y plan de filamento AMS"
+    },
+    "layout": {
+      "standardSplit": "Doble panel estándar",
+      "apronSquare": "Cuadrado de coordenadas de plataforma",
+      "compactPlate": "Placa compacta"
+    },
+    "coordFormat": {
+      "ddm": "Grados/min",
+      "dms": "Grados/min/seg",
+      "dd": "Decimal"
+    },
+    "headingRef": {
+      "magnetic": "Magnético (°M)",
+      "true": "Verdadero (°T)"
+    },
+    "glyph": {
+      "borderFrame": "Borde negro",
+      "aircraftGlyph": "Contorno del morro",
+      "headingArrow": "Flecha de dirección"
+    },
+    "print": {
+      "structureTitle": "Estructura de impresión multicolor",
+      "dimensionsTitle": "Dimensiones y altura de capa (mm)",
+      "width": "Ancho de la señal (X)",
+      "height": "Alto de la señal (Y)",
+      "baseThickness": "Grosor de la base",
+      "inlayDepth": "Profundidad de incrustación",
+      "legendHeight": "Altura de relieve de la leyenda",
+      "cornerRadius": "Radio de esquina",
+      "layerHeight": "Altura de capa",
+      "mountingTitle": "Orificios de montaje",
+      "layerListTitle": "Capas de color incluidas en el 3MF",
+      "slotLabel": "Ranura {{slot}} · {{name}}"
+    },
+    "mounting": {
+      "none": "Plana, sin orificios",
+      "corners4": "4 orificios M3 en las esquinas",
+      "sides2": "2 orificios laterales para colgar",
+      "keychain": "Un orificio para cordón"
+    },
+    "guide": {
+      "step1Title": "01. Capturar posición y rumbo en el sitio",
+      "step1Body": "Abra este sitio en el navegador de su teléfono, toque «Iniciar GPS y giroscopio» y sostenga el teléfono en horizontal, apuntando en la dirección de estacionamiento del morro del puesto. Cuando la precisión de la posición se estabilice, toque «Bloquear lectura actual» para fijar en la señal las coordenadas y el rumbo magnético en tiempo real.",
+      "step2Title": "02. Modelar en 3D la señal ICAO amarilla y negra",
+      "step2Body": "Basado en la norma de señalización de puestos de estacionamiento ICAO Annex 14, el generador crea en tiempo real una malla 3D estanca con una fuente geométrica aeronáutica sin autointersecciones y admite dos estructuras multicolor: «Capas en relieve» e «Incrustación a ras boca abajo con AMS».",
+      "step3Title": "03. Importar a Bambu Studio con un clic e imprimir",
+      "step3BodyBefore": "El archivo .3MF exportado incluye piezas separadas por color, ",
+      "step3BodyAfter": " y preajustes de color del AMS. En un ordenador puede abrir el laminador directamente mediante el protocolo; en un teléfono, escanee el código QR para enviar el 3MF al ordenador e imprimir de inmediato."
+    },
+    "footer": {
+      "tagline": "Apron3D · Generador de señales ICAO de puesto de estacionamiento y 3MF multicolor"
+    }
+  },
+  "blueprint": {
+    "drawingTitle": "Plano de ingeniería ICAO Annex 14",
+    "scaleLabel": "Escala 1:1 (mm)",
+    "modeInlay": "Incrustación de dos colores",
+    "modeRelief": "Relieve por capas",
+    "drawingAria": "Plano de ingeniería 2D de la señal del puesto de estacionamiento",
+    "layerSectionTitle": "Sección transversal de capas multicolor en el eje Z (altura de capa {{layerHeight}} mm)",
+    "totalLayersSummary": "Total {{layers}} capas · {{height}} mm",
+    "reliefLegendLayer": "Capa de leyenda en relieve de la ranura AMS {{slots}}",
+    "reliefBaseLayer": "Base amarilla de la ranura AMS 1",
+    "inlayTopLayer": "Capa superior de incrustación",
+    "inlaySameLayerLegend": "Incrustación multicolor AMS en una misma capa",
+    "inlayBaseLayer": "Capa de soporte de la base",
+    "inlayBackplate": "Placa trasera amarilla maciza de la ranura AMS 1"
+  },
+  "compass": {
+    "ariaLabel": "Brújula de rumbo del morro del puesto de estacionamiento",
+    "gyroLocked": "Giroscopio bloqueado",
+    "gyroLiveTracking": "Seguimiento en vivo del giroscopio",
+    "manualHint": "Arrastre la brújula o ajústela manualmente",
+    "tiltReadout": "Cabeceo {{pitch}}° / Alabeo {{roll}}°"
+  },
+  "meta": {
+    "title": "Apron3D — Generador 3D de señales de puesto de estacionamiento de aeropuerto y 3MF multicolor",
+    "description": "Modele en 3D señales ICAO de puesto de estacionamiento de aeropuerto (fondo amarillo, leyenda negra) a partir del rumbo del giroscopio y las coordenadas GPS de su teléfono, y exporte archivos 3MF multicolor para Bambu Studio."
+  },
+  "languageSwitcher": {
+    "label": "Seleccionar idioma"
+  },
+  "export": {
+    "title": "Exportación e impresión de 3MF multicolor para Bambu Studio",
+    "subtitle": "Generado localmente en su navegador · Incluye colores de filamento AMS, asignación de piezas multicuerpo y parámetros de capa",
+    "closeAriaLabel": "Cerrar el cuadro de exportación",
+    "loading": "Empaquetando localmente la malla 3MF multicolor y el perfil AMS de Bambu Studio...",
+    "buildError": "No se pudo generar el archivo 3MF. Inténtelo de nuevo.",
+    "inlayFlipTitle": "Giro automático de 180° en modo incrustación (imprimir boca abajo sobre la placa PEI)",
+    "inlayFlipHint": "Recomendado: la leyenda y la base amarilla se imprimen planas contra la placa PEI texturizada, lo que da a la cara superior un acabado mate y una superficie perfectamente plana.",
+    "launchBambu": "Abrir Bambu Studio",
+    "downloadWithProtocol": "Descargar archivo .3MF multicolor",
+    "download": "Descargar .3MF multicolor (doble clic para importarlo a Bambu Studio)",
+    "protocolSent": "Se ha enviado la orden de apertura <protocol>bambustudio://</protocol>. Si el laminador no se abrió automáticamente, descargue el archivo <ext>.3MF</ext> y haga doble clic en él o arrástrelo a Bambu Studio.",
+    "downloadHint": "Cuando termine la descarga, haga doble clic en el archivo <ext>.3MF</ext> o arrástrelo a Bambu Studio / OrcaSlicer: el software detectará automáticamente las piezas separadas por color y los colores de filamento de las ranuras AMS.",
+    "partCount": "{{parts}} piezas de color",
+    "triangleCount": "{{triangles}} triángulos",
+    "amsManifestTitle": "Ranuras de filamento AMS y tabla de cambios de capa (altura de capa {{layerHeight}} mm)",
+    "amsSlotLabel": "Ranura AMS {{slot}} · {{name}}",
+    "layerRange": "Capas {{start}}–{{end}}",
+    "pauseHint": "Consejo para impresoras de un solo color sin AMS: arrastre el control deslizante de la vista previa hasta <target>la capa {{layer}} (Z = {{z}} mm)</target> y haga clic con el botón derecho para añadir «Pausar impresión (M600)», de modo que pueda cambiar manualmente al filamento negro para imprimir en dos colores.",
+    "qrTitle": "Captura en el sitio con el teléfono → exportación en el ordenador (totalmente estático, sin caducidad)",
+    "qrDesc": "Las coordenadas, el rumbo y las dimensiones de la señal están codificados en este enlace. Tras capturar con el teléfono, abra el enlace o escanee el código en el ordenador para descargar exactamente el mismo 3MF multicolor.",
+    "qrAlt": "Código QR para sincronizar la configuración de la señal del teléfono al ordenador",
+    "copied": "Copiado",
+    "copyLink": "Copiar enlace",
+    "stlFallbackPrompt": "¿Necesita una malla universal en un solo archivo?",
+    "downloadStl": "Descargar STL binario combinado"
+  },
+  "presets": {
+    "zspd": "Shanghái Pudong T2",
+    "zbaa": "Pekín Capital T3",
+    "vhhh": "Hong Kong Chek Lap Kok",
+    "zggg": "Cantón Baiyun T2",
+    "rjtt": "Tokio Haneda T3"
+  },
+  "schemes": {
+    "icaoYellowBlack": {
+      "label": "ICAO estándar amarillo / negro",
+      "subtitle": "Amarillo aeronáutico Annex 14 + negro carbón mate (AMS de 2 colores)"
+    },
+    "amberCarbon": {
+      "label": "Ámbar de plataforma / negro carbono",
+      "subtitle": "Amarillo cálido de ingeniería de alto contraste + negro mate (AMS de 2 colores)"
+    },
+    "icaoTricolor": {
+      "label": "Tricolor con rumbo destacado",
+      "subtitle": "Base amarilla aeronáutica + leyenda negra + marca de rumbo en rojo de seguridad (AMS de 3 colores)"
+    },
+    "filament": {
+      "aviationYellow": "Amarillo de aviso aeronáutico",
+      "matteCharcoal": "Carbón mate",
+      "engineeringAmber": "Ámbar de ingeniería",
+      "carbonMatteBlack": "Negro carbono mate",
+      "aviationSafetyRed": "Rojo de seguridad aeronáutica"
+    },
+    "layers": {
+      "aviationYellowInlay": "Amarillo de aviso aeronáutico (cuerpo + base de incrustación)",
+      "engineeringAmberInlay": "Ámbar de ingeniería (cuerpo + base de incrustación)",
+      "matteCharcoalInlay": "Carbón mate (incrustación superior)",
+      "carbonMatteBlackInlay": "Negro carbono mate (incrustación superior)",
+      "aviationSafetyRedInlay": "Rojo de seguridad aeronáutica (incrustación de rumbo)"
+    }
+  },
+  "sensors": {
+    "gpsUnsupported": "Este navegador no admite la API de geolocalización. Introduzca las coordenadas manualmente o elija una plantilla de aeropuerto.",
+    "gpsFailed": "No se pudo obtener la posición GPS.",
+    "gpsPermissionDenied": "Permiso de ubicación denegado. Permita el acceso a la ubicación en los ajustes del navegador de su teléfono.",
+    "gpsPositionUnavailable": "El servicio de ubicación no está disponible temporalmente. Vaya a un espacio abierto al aire libre o introduzca las coordenadas manualmente.",
+    "gpsTimeout": "Se agotó el tiempo de espera de la posición GPS. Vuelva a intentarlo o introduzca la latitud y la longitud manualmente.",
+    "gyroUnsupported": "Este dispositivo no admite sensores de giroscopio ni de brújula.",
+    "gyroPermissionDenied": "Permiso de movimiento y orientación de iOS denegado. Permita el acceso en los ajustes de Safari.",
+    "gyroHttpsRequired": "Se requiere HTTPS y debe tocar el botón para conceder el permiso del giroscopio en iOS.",
+    "gyroNoData": "No se detectaron datos del giroscopio. En ordenadores sin brújula por hardware, arrastre la brújula de abajo o introduzca un rumbo."
+  },
+  "viewport": {
+    "webglUnsupported": "Este navegador no admite el renderizado 3D con WebGL. Cambie al plano 2D de construcción para ver un dibujo preciso.",
+    "webglContextLost": "El contexto de WebGL está suspendido. Espere a que se recupere o cambie al plano 2D.",
+    "expandControls": "Desplegar los controles de vista",
+    "collapseControls": "Contraer la barra de controles",
+    "presetIso": "Isométrica",
+    "presetTop": "Cenital",
+    "presetSide": "Sección lateral",
+    "buildPlateToggleTitle": "Alternar la visualización de la placa de impresión PEI de Bambu",
+    "buildPlateLabel": "Placa PEI",
+    "layerSplitLabel": "Capas de color",
+    "layerSplitAria": "Vista previa despiezada de capas multicolor AMS",
+    "resetLayerSplit": "Restablecer capas"
+  }
+}
