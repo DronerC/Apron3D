@@ -1,0 +1,6 @@
+{
+  "name": "Apron3D — 机场停机位标牌生成器",
+  "description": "基于手机陀螺仪与GPS坐标的ICAO机场停机位标牌（黄底黑字）3D建模与Bambu Studio多色3MF一键打印工具。",
+  "requestFramePermissions": ["geolocation"],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}
